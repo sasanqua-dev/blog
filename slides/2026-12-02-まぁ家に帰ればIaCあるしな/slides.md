@@ -107,30 +107,43 @@ layout: cover
 
 ---
 
-## Terraform のコード
+## Terraform：コードとリソースの対応
 
-ウェブサーバ1台を作るだけの、最小の `main.tf`
+<div class="pair">
+<div class="pair-code">
 
-```hcl {all|1-4|5-7|all}
+```hcl {all|1-3|5-8|10-14|all}
+resource "aws_vpc" "main" {
+  cidr_block = "10.0.0.0/16"
+}
+
+resource "aws_subnet" "public" {
+  vpc_id     = aws_vpc.main.id
+  cidr_block = "10.0.1.0/24"
+}
+
 resource "aws_instance" "web" {
-  ami           = "ami-0abcdef1234567890"
+  subnet_id     = aws_subnet.public.id
   instance_type = "t3.micro"
-
-  tags = {
-    Name = "web-01"
-  }
+  tags = { Name = "web-01" }
 }
 ```
 
-<v-click>
-
-<div class="note">
-
-`resource` = 作りたいリソースの宣言。書いただけでは何も起きない。
-
 </div>
-
-</v-click>
+<div class="pair-res" :class="{ done: $clicks >= 4 }">
+  <div class="cloud-label">☁️ AWS <span class="done-badge">apply 完了 ✅</span></div>
+  <div class="rbox vpc" :class="{ on: $clicks >= 1, active: $clicks === 1 }">
+    <div class="rname">VPC <code>main</code><span class="cidr">10.0.0.0/16</span></div>
+    <div class="rbox subnet" :class="{ on: $clicks >= 2, active: $clicks === 2 }">
+      <div class="rname">Subnet <code>public</code><span class="cidr">10.0.1.0/24</span></div>
+      <div class="rbox ec2" :class="{ on: $clicks >= 3, active: $clicks === 3 }">
+        <div class="rname">🖥️ EC2 <code>web-01</code></div>
+        <div class="spec">t3.micro</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
 
 ---
 
@@ -170,11 +183,12 @@ resource "aws_instance" "web" {
 
 ---
 
-## Ansible のコード
+## Ansible：コードとサーバの対応
 
-`playbook.yml`：web グループのサーバに nginx を入れて起動する
+<div class="pair">
+<div class="pair-code">
 
-```yaml {all|1-3|4-9|10-15|all}
+```yaml {all|1|2|4-7|8-11|all}
 - hosts: web
   become: true
   tasks:
@@ -182,22 +196,27 @@ resource "aws_instance" "web" {
       apt:
         name: nginx
         state: present
-
     - name: nginx を起動
       service:
         name: nginx
         state: started
 ```
 
-<v-click>
-
-<div class="note">
-
-上から順に実行される。`state: present` / `started` は「あるべき状態」を書いている。
-
 </div>
-
-</v-click>
+<div class="pair-res" :class="{ done: $clicks >= 5 }">
+  <div class="cloud-label">🏠 おうちサーバ <span class="done-badge">playbook 完了 ✅</span></div>
+  <div class="hosts">
+    <div v-for="h in [{ n: 'web-01', g: 'web' }, { n: 'web-02', g: 'web' }, { n: 'db-01', g: 'db' }]" :key="h.n" class="srv" :class="{ target: h.g === 'web' && $clicks >= 1, active: h.g === 'web' && $clicks === 1, dim: h.g !== 'web' && $clicks >= 1 }">
+      <div class="srv-head">🖥️ {{ h.n }} <span class="grp">{{ h.g }}</span></div>
+      <template v-if="h.g === 'web'">
+        <div class="chip" :class="{ on: $clicks >= 2, active: $clicks === 2 }">🔑 root で実行</div>
+        <div class="chip" :class="{ on: $clicks >= 3, active: $clicks === 3 }">📦 nginx インストール済み</div>
+        <div class="chip run" :class="{ on: $clicks >= 4, active: $clicks === 4 }">● nginx 起動中</div>
+      </template>
+    </div>
+  </div>
+</div>
+</div>
 
 ---
 
@@ -336,6 +355,102 @@ resource "aws_instance" "web" {
 	color: #fff;
 	font-weight: 700;
 }
+
+/* ── 左にコード・右にリソース（コードのハイライトと連動） ── */
+.slidev-layout .pair {
+	display: grid;
+	grid-template-columns: 1.15fr 1fr;
+	gap: 28px;
+	align-items: start;
+}
+.slidev-layout .pair-code pre { font-size: 0.55em; }
+.slidev-layout .pair-res {
+	position: relative;
+	padding: 14px 18px 18px;
+	min-height: 380px;
+	background: #fff;
+	border: 2px dashed var(--s-line);
+	border-radius: 18px;
+	font-size: 0.6em;
+	transition: border-color 0.4s, box-shadow 0.4s;
+}
+.slidev-layout .pair-res.done {
+	border: 2px solid #3fb27f;
+	box-shadow: 0 0 0 6px rgba(63, 178, 127, 0.15);
+}
+.slidev-layout .cloud-label {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 10px;
+	font-weight: 700;
+	color: var(--s-muted);
+}
+.slidev-layout .done-badge {
+	opacity: 0;
+	color: #2e8f63;
+	transition: opacity 0.4s;
+}
+.slidev-layout .pair-res.done .done-badge { opacity: 1; }
+
+/* 出現前は透明＋少し下に。on で出現、active で今のハイライト行に対応する部分を強調 */
+.slidev-layout .rbox,
+.slidev-layout .chip {
+	opacity: 0;
+	transform: translateY(10px) scale(0.97);
+	transition: opacity 0.45s, transform 0.45s, box-shadow 0.3s, border-color 0.3s;
+}
+.slidev-layout .rbox.on,
+.slidev-layout .chip.on { opacity: 1; transform: none; }
+.slidev-layout .rbox.active,
+.slidev-layout .chip.active,
+.slidev-layout .srv.active {
+	border-color: var(--s-accent);
+	box-shadow: 0 0 0 5px rgba(42, 155, 216, 0.3);
+}
+.slidev-layout .rbox {
+	padding: 10px 14px 14px;
+	border: 2px solid var(--s-sky);
+	border-radius: 14px;
+}
+.slidev-layout .rbox.vpc { background: #f3f9fd; }
+.slidev-layout .rbox.subnet { margin-top: 10px; background: #e6f1f8; }
+.slidev-layout .rbox.ec2 { margin-top: 10px; background: #fff; text-align: center; }
+.slidev-layout .rname { font-weight: 700; color: var(--s-accent-dark); }
+.slidev-layout .rname code { font-size: 0.9em; }
+.slidev-layout .cidr { margin-left: 0.6em; font-weight: 400; color: var(--s-muted); font-size: 0.9em; }
+.slidev-layout .spec { color: var(--s-muted); }
+
+.slidev-layout .hosts { display: flex; flex-direction: column; gap: 10px; }
+.slidev-layout .srv {
+	padding: 8px 12px;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+	background: #fafcfe;
+	transition: opacity 0.4s, border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+.slidev-layout .srv.target { border-color: var(--s-sky); background: #fff; }
+.slidev-layout .srv.dim { opacity: 0.35; }
+.slidev-layout .srv-head { font-weight: 700; }
+.slidev-layout .grp {
+	margin-left: 0.4em;
+	padding: 0 0.5em;
+	border-radius: 0.5em;
+	background: #e6f1f8;
+	color: var(--s-accent-dark);
+	font-size: 0.85em;
+	font-weight: 600;
+}
+.slidev-layout .srv .chip {
+	display: inline-block;
+	margin: 6px 6px 0 0;
+	padding: 2px 10px;
+	border: 2px solid var(--s-line);
+	border-radius: 999px;
+	background: #f0f8fc;
+	font-size: 0.9em;
+}
+.slidev-layout .chip.run { color: #2e8f63; }
 </style>
 
 ---
