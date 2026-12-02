@@ -13,7 +13,7 @@ pubDate: 2026-12-02
 
 # サンプルLT
 
-さざんか / sasanqua ![h:72](https://pub.misorairo.net/ssqa/icon_real_circle.png)
+さざんか / sasanqua ![](https://pub.misorairo.net/ssqa/icon_real_circle.png)
 
 ---
 

@@ -108,10 +108,14 @@ section.lead {
 	align-content: center;
 }
 
-/* 表紙: 名前の右にアイコンを並べる */
+/* 表紙: アイコンをスライド右側に大きく配置（Markdownでは名前の行に書く） */
 section.lead p img {
-	vertical-align: middle;
-	margin-left: 0.4em;
+	position: absolute;
+	right: 130px;
+	top: 50%;
+	transform: translateY(-50%);
+	height: 280px;
+	width: 280px;
 	border-radius: 50%;
 }
 
