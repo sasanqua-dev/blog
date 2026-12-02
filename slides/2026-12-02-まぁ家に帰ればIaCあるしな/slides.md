@@ -103,7 +103,7 @@ layout: cover
 
 ## 生ハム原木理論って何？
 
-<img src="./assets/tweet_namahamugenboku.png" class="h-120 rounded-2xl shadow" />
+<img src="/images/tweet_namahamugenboku.png" class="h-120 rounded-2xl shadow" />
 
 ---
 
@@ -352,7 +352,7 @@ clicks: 5
 
 ## 実際のCI/CD
 
-<img src="./assets/misorairo-net-cicd.png" class="h-120 rounded-2xl shadow" />
+<img src="/images/misorairo-net-cicd.png" class="h-120 rounded-2xl shadow" />
 
 ---
 
@@ -388,20 +388,20 @@ clicks: 5
 ## このインフラで何を動かしているのか
 
 <ul class="service-list">
-  <li><span class="icon"><img src="./assets/logos/vault.svg" alt="" /></span><span>Vault</span></li>
-  <li><span class="icon"><img src="./assets/logos/vaultwarden.svg" alt="" /></span><span>VaultWarden</span></li>
-  <li><span class="icon"><img src="./assets/logos/authentik.svg" alt="" /></span><span>Authentik</span></li>
-  <li><span class="icon"><img src="./assets/logos/grafana.svg" alt="" /></span><span>Grafana</span></li>
-  <li><span class="icon"><img src="./assets/logos/garage.svg" alt="" /></span><span>Garage</span></li>
-  <li><span class="icon"><img src="./assets/logos/shiron.png" alt="" /></span><span>shiron</span></li>
-  <li><span class="icon"><img src="./assets/logos/tabibiyori.png" alt="" /></span><span>旅びより</span></li>
+  <li><span class="icon"><img src="/images/logos/vault.svg" alt="" /></span><span>Vault</span></li>
+  <li><span class="icon"><img src="/images/logos/vaultwarden.svg" alt="" /></span><span>VaultWarden</span></li>
+  <li><span class="icon"><img src="/images/logos/authentik.svg" alt="" /></span><span>Authentik</span></li>
+  <li><span class="icon"><img src="/images/logos/grafana.svg" alt="" /></span><span>Grafana</span></li>
+  <li><span class="icon"><img src="/images/logos/garage.svg" alt="" /></span><span>Garage</span></li>
+  <li><span class="icon"><img src="/images/logos/shiron.png" alt="" /></span><span>shiron</span></li>
+  <li><span class="icon"><img src="/images/logos/tabibiyori.png" alt="" /></span><span>旅びより</span></li>
 </ul>
 
 ---
 
 ## 余談： 認証基盤
 
-<div class="app-hero"><img src="./assets/logos/authentik.svg" alt="" /><span class="app-name">Authentik</span></div>
+<div class="app-hero"><img src="/images/logos/authentik.svg" alt="" /><span class="app-name">Authentik</span></div>
 
 - OIDCでのログイン基盤としての活用
     - Cloudflare Accessでのアクセス制御も
@@ -411,7 +411,7 @@ clicks: 5
 
 ## 余談： パスワードマネージャー
 
-<div class="app-hero"><img src="./assets/logos/vaultwarden.svg" alt="" /><span class="app-name">VaultWarden</span></div>
+<div class="app-hero"><img src="/images/logos/vaultwarden.svg" alt="" /><span class="app-name">VaultWarden</span></div>
 
 - bitwardenのセルフホスト型
 - 複数Googleアカウントを持っている人におすすめ
@@ -421,7 +421,7 @@ clicks: 5
 
 ## 余談： shiron
 
-<div class="app-hero"><img src="./assets/logos/shiron.png" alt="" /><span class="app-name">shiron</span></div>
+<div class="app-hero"><img src="/images/logos/shiron.png" alt="" /><span class="app-name">shiron</span></div>
 
 - 家の中の雑務を全部やってくれているbot
     - 大学のLMSにアクセスしTodoリストに自動連携したりとか
@@ -432,7 +432,7 @@ clicks: 5
 
 ## 余談： 旅びより
 
-<div class="app-hero"><img src="./assets/logos/tabibiyori.png" alt="" /><span class="app-name">旅びより</span></div>
+<div class="app-hero"><img src="/images/logos/tabibiyori.png" alt="" /><span class="app-name">旅びより</span></div>
 
 - 「行きたい」から当日までサポートするアプリ
     - PWAを極限まで活用してます
@@ -443,7 +443,7 @@ clicks: 5
 
 ## まぁ家帰ったらIaCあるしな
 
-<img src="./assets/tweet_namahamugenboku.png" class="h-120 rounded-2xl shadow" />
+<img src="/images/tweet_namahamugenboku.png" class="h-120 rounded-2xl shadow" />
 
 ---
 
