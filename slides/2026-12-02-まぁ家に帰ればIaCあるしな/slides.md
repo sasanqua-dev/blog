@@ -290,22 +290,23 @@ clicks: 4
 </div>
 
 ---
-clicks: 6
+clicks: 8
 ---
 
 ## 何を構成しているのか
 
 <script setup>
-// VM / LXC（箱だけ。中身は出さない）と、それぞれがつながるネットワーク
-// 出典: misorairo-infra の terraform/*（LAN は vmbr0、msauth / msmgmt は network スタックの SDN）
+// VM / LXC（箱だけ。中身も名前も出さず、アイコンで表す）と、それぞれがつながるネットワーク
+// 出典: misorairo-infra の terraform/*（LAN は vmbr0、msauth / msmgmt / mstunnel は network スタックの SDN、
+//   shmgmt は Runner の 3 枚目の NIC。ブリッジ自体はこのリポジトリの外で作られている）
 const vms = [
-  { name: 'Runner', n: '×9', nets: ['lan', 'mgmt'] },
-  { name: 'auth', nets: ['lan', 'auth'] },
+  { name: 'Runner', n: '×9', nets: ['lan', 'mgmt', 'sh'] },
+  { name: 'auth', nets: ['lan', 'auth', 'tunnel'] },
   { name: 'auth-db', nets: ['lan', 'auth'] },
-  { name: 'Vault', nets: ['lan'] },
-  { name: 'cloudflared', n: '×2', nets: ['lan'], tunnel: true },
+  { name: 'Vault', nets: ['lan', 'tunnel'] },
+  { name: 'cloudflared', n: '×2', nets: ['lan', 'tunnel'], tunnel: true },
   { name: 'Garage', n: '×3', nets: ['lan'] },
-  { name: 'Vaultwarden', nets: ['lan'] },
+  { name: 'Vaultwarden', nets: ['lan', 'tunnel'] },
   { name: 'EVE-NG', nets: ['lan'] },
 ]
 // step = そのネットワークがつながるクリック番号（上から順に 1 つずつ）
@@ -313,6 +314,9 @@ const nets = [
   { id: 'lan', label: 'LAN', sub: '家のネットワーク', step: 2 },
   { id: 'auth', label: 'msauth', sub: 'VXLAN・内部専用', step: 3 },
   { id: 'mgmt', label: 'msmgmt', sub: 'EVPN・管理用', step: 4 },
+  // 外部用。つなぐ VM を絞っている（Terraform の現状では未接続。発表では想定の構成として描く）
+  { id: 'tunnel', label: 'mstunnel', sub: '外部用・VM を限定', step: 5 },
+  { id: 'sh', label: 'shmgmt', sub: 'shiron の管理用', step: 6 },
 ]
 // VM から下へ伸びる線を、行ごとに「上半分」「下半分」に分けて、つながる順に伸ばす
 function seg(vm, r) {
@@ -323,15 +327,15 @@ function seg(vm, r) {
 </script>
 
 <div class="netmap">
-  <div class="nm-label fade" :class="{ off: !($clicks >= 5) }">外から</div>
-  <div class="nm-cf fade" :class="{ off: !($clicks >= 5), hl: $clicks === 5 }">インターネット → Cloudflare（Tunnel / Access）→ cloudflared だけが入口</div>
+  <div class="nm-label fade" :class="{ off: !($clicks >= 7) }">外から</div>
+  <div class="nm-cf fade" :class="{ off: !($clicks >= 7), hl: $clicks === 7 }">インターネット → Cloudflare（Tunnel / Access）→ cloudflared だけが入口</div>
   <div></div>
   <div v-for="(vm, i) in vms" :key="'cf' + i" class="nm-cell nm-cfstub">
-    <div v-if="vm.tunnel" class="seg full cf" :class="{ on: $clicks >= 5 }"></div>
+    <div v-if="vm.tunnel" class="seg full cf" :class="{ on: $clicks >= 7 }"></div>
   </div>
   <div class="nm-label">VM / LXC</div>
   <div v-for="(vm, i) in vms" :key="'vm' + i" class="nm-vm fade" :class="{ off: !($clicks >= 1), hl: $clicks === 1 }" :style="{ transitionDelay: ($clicks === 1 ? i * 60 : 0) + 'ms' }">
-    {{ vm.name }}<small v-if="vm.n"> {{ vm.n }}</small>
+    <svg class="nm-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 3.5 7.2v9.6L12 21.5l8.5-4.7V7.2z"/><path d="M3.5 7.2 12 12l8.5-4.8M12 12v9.5"/></svg>
   </div>
   <template v-for="(net, r) in nets" :key="net.id">
     <div class="nm-label fade" :class="[net.id, { off: !($clicks >= net.step), hl: $clicks === net.step }]">{{ net.label }}<small>{{ net.sub }}</small></div>
@@ -346,7 +350,7 @@ function seg(vm, r) {
   <div class="nm-pve fade" :class="{ off: !($clicks >= 1) }">altair・deneb・vega の 3 ノード（HA）＋ Synology NFS</div>
 </div>
 
-<div class="arch-cap fade" :class="{ off: !($clicks >= 6) }">VM もネットワークも Cloudflare も、全部 Terraform</div>
+<div class="arch-cap fade" :class="{ off: !($clicks >= 8) }">VM・SDN ネットワーク・Cloudflare は全部 Terraform</div>
 
 ---
 clicks: 6

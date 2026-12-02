@@ -276,8 +276,8 @@
 }
 .slidev-layout .nm-pve { margin-top: 4px; }
 .slidev-layout .nm-vm {
-	margin: 0 4px;
-	padding: 8px 4px;
+	margin: 0 10px;
+	padding: 6px 4px;
 	text-align: center;
 	background: #fff;
 	border: 2px solid var(--s-line);
@@ -285,11 +285,11 @@
 	font-weight: 700;
 	white-space: nowrap;
 }
-.slidev-layout .nm-vm small { color: var(--s-muted); }
+.slidev-layout .nm-box { display: block; width: 30px; height: 30px; margin: 0 auto; color: var(--s-text); }
 /* 線の部品。on になると伸びる。今つないでいるネットワークだけ青、それ以外は文字色 */
-.slidev-layout .nm-cell { position: relative; height: 56px; color: var(--s-text); }
+.slidev-layout .nm-cell { position: relative; height: 44px; color: var(--s-text); }
 .slidev-layout .nm-cell.now { color: var(--s-accent); }
-.slidev-layout .nm-cfstub { height: 24px; }
+.slidev-layout .nm-cfstub { height: 20px; }
 .slidev-layout .nm-cell .bus {
 	position: absolute;
 	left: 0;
