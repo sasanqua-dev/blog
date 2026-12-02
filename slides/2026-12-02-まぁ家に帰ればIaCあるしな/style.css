@@ -1,0 +1,182 @@
+/* このデッキ専用のスタイル（slides.md 内の <style> はそのスライドにしか効かないためここに置く） */
+.slidev-layout .note {
+	margin-top: 22px;
+	padding: 12px 18px;
+	font-size: 0.8em;
+	color: var(--s-muted);
+	border-left: 6px solid var(--s-line);
+}
+.slidev-layout .flow,
+.slidev-layout .ansible {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	margin-top: 30px;
+}
+.slidev-layout .box,
+.slidev-layout .node {
+	flex: 1;
+	min-width: 0;
+	text-align: center;
+	padding: 22px 14px;
+	background: #fff;
+	border: 3px solid var(--s-sky);
+	border-radius: 20px;
+	font-size: 0.8em;
+}
+.slidev-layout .box.accent { background: #e6f1f8; border-color: var(--s-accent); }
+.slidev-layout .icon { font-size: 2em; line-height: 1.2; }
+.slidev-layout .label { font-weight: 700; color: var(--s-accent-dark); }
+.slidev-layout .sub { color: var(--s-muted); font-size: 0.9em; }
+.slidev-layout .arrow { font-size: 1.8em; color: var(--s-accent); font-weight: 700; }
+.slidev-layout .link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 140px;
+	font-size: 0.75em;
+	color: var(--s-accent-dark);
+	font-weight: 700;
+}
+.slidev-layout .link .line {
+	width: 100%;
+	height: 4px;
+	background: var(--s-accent);
+	border-radius: 2px;
+	margin-top: 6px;
+}
+.slidev-layout .tasks { margin-top: 12px; text-align: left; font-size: 0.9em; }
+.slidev-layout .task {
+	margin: 6px 0;
+	padding: 6px 10px;
+	background: #f0f8fc;
+	border-radius: 10px;
+}
+.slidev-layout .pipeline {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin-top: 10px;
+}
+.slidev-layout .step {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	padding: 14px 22px;
+	background: #fff;
+	border: 2px solid var(--s-line);
+	border-radius: 16px;
+	font-size: 0.9em;
+}
+.slidev-layout .num {
+	flex: 0 0 auto;
+	width: 1.8em;
+	height: 1.8em;
+	line-height: 1.8em;
+	text-align: center;
+	border-radius: 50%;
+	background: var(--s-accent);
+	color: #fff;
+	font-weight: 700;
+}
+
+/* ── 左にコード・右にリソース（コードのハイライトと連動） ── */
+.slidev-layout .pair {
+	display: grid;
+	grid-template-columns: 1.15fr 1fr;
+	gap: 28px;
+	align-items: start;
+}
+/* Slidev はコードの文字サイズを変数で固定しているので、変数ごと上書きする */
+.slidev-layout .pair-code {
+	--slidev-code-font-size: 19px;
+	--slidev-code-line-height: 1.55;
+}
+.slidev-layout .pair-res {
+	position: relative;
+	padding: 14px 18px 18px;
+	min-height: 380px;
+	background: #fff;
+	border: 2px dashed var(--s-line);
+	border-radius: 18px;
+	font-size: 0.6em;
+	transition: border-color 0.4s, box-shadow 0.4s;
+}
+.slidev-layout .pair-res.done {
+	border: 2px solid #3fb27f;
+	box-shadow: 0 0 0 6px rgba(63, 178, 127, 0.15);
+}
+.slidev-layout .cloud-label {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 10px;
+	font-weight: 700;
+	color: var(--s-muted);
+}
+.slidev-layout .done-badge {
+	opacity: 0;
+	color: #2e8f63;
+	transition: opacity 0.4s;
+}
+.slidev-layout .pair-res.done .done-badge { opacity: 1; }
+
+/* 出現前は透明＋少し下に。on で出現、active で今のハイライト行に対応する部分を強調 */
+.slidev-layout .rbox,
+.slidev-layout .chip {
+	opacity: 0;
+	transform: translateY(10px) scale(0.97);
+	transition: opacity 0.45s, transform 0.45s, box-shadow 0.3s, border-color 0.3s;
+}
+.slidev-layout .rbox.on,
+.slidev-layout .chip.on { opacity: 1; transform: none; }
+.slidev-layout .rbox.active,
+.slidev-layout .chip.active,
+.slidev-layout .srv.active {
+	border-color: var(--s-accent);
+	box-shadow: 0 0 0 5px rgba(42, 155, 216, 0.3);
+}
+.slidev-layout .rbox {
+	padding: 10px 14px 14px;
+	border: 2px solid var(--s-sky);
+	border-radius: 14px;
+}
+.slidev-layout .rbox.vpc { background: #f3f9fd; }
+.slidev-layout .rbox.subnet { margin-top: 10px; background: #e6f1f8; }
+.slidev-layout .rbox.ec2 { margin-top: 10px; background: #fff; text-align: center; }
+.slidev-layout .rname { font-weight: 700; color: var(--s-accent-dark); }
+.slidev-layout .rname code { font-size: 0.9em; }
+.slidev-layout .cidr { margin-left: 0.6em; font-weight: 400; color: var(--s-muted); font-size: 0.9em; }
+.slidev-layout .spec { color: var(--s-muted); }
+
+.slidev-layout .hosts { display: flex; flex-direction: column; gap: 10px; }
+.slidev-layout .srv {
+	padding: 8px 12px;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+	background: #fafcfe;
+	transition: opacity 0.4s, border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+.slidev-layout .srv.target { border-color: var(--s-sky); background: #fff; }
+.slidev-layout .srv.dim { opacity: 0.35; }
+.slidev-layout .srv-head { font-weight: 700; }
+.slidev-layout .grp {
+	margin-left: 0.4em;
+	padding: 0 0.5em;
+	border-radius: 0.5em;
+	background: #e6f1f8;
+	color: var(--s-accent-dark);
+	font-size: 0.85em;
+	font-weight: 600;
+}
+.slidev-layout .srv .chip {
+	display: inline-block;
+	margin: 6px 6px 0 0;
+	padding: 2px 10px;
+	border: 2px solid var(--s-line);
+	border-radius: 999px;
+	background: #f0f8fc;
+	font-size: 0.9em;
+}
+.slidev-layout .chip.run { color: #2e8f63; }
