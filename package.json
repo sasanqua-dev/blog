@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "new": "node scripts/new-post.mjs",
-    "slides": "node scripts/build-slides.mjs"
+    "slides": "node scripts/build-slides.mjs",
+    "slides:dev": "PORT=${PORT:-8765} marp --server --theme-set slides/themes --html slides"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.3",
