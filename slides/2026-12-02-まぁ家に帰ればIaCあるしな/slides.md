@@ -107,7 +107,7 @@ layout: cover
 
 ---
 
-## Terraform：コードとリソースの対応
+## Terraform のコードとリソース
 
 <div class="pair">
 <div class="pair-code">
@@ -147,7 +147,7 @@ resource "aws_instance" "web" {
 
 ---
 
-## Ansible：コードとサーバの対応
+## Ansible のコードとサーバ
 
 <div class="pair">
 <div class="pair-code">
@@ -221,7 +221,7 @@ resource "aws_instance" "web" {
 </div>
 
 <div class="term">
-  <div class="term-bar"><span></span><span></span><span></span> GitHub Actions のログ</div>
+  <div class="term-bar">GitHub Actions のログ</div>
   <div class="term-line" v-click="4"><span class="t-prompt">$</span> ansible-playbook -i inventory playbook.yml</div>
   <div class="term-line" v-click="4"><span class="t-head">PLAY [web] ****************************************</span></div>
   <div class="term-line" v-click="6"><span class="t-head">TASK [nginx をインストール] ***********************</span></div>
@@ -250,7 +250,7 @@ resource "aws_instance" "web" {
   </div>
   <div class="step" v-click>
     <div class="num">4</div>
-    <div class="txt">「箱」も「中身」もコードで再現できる</div>
+    <div class="txt">箱も中身もコードで再現できる</div>
   </div>
 </div>
 
@@ -266,7 +266,7 @@ clicks: 4
 
 <!-- 以降のスライドは frontmatter の clicks で段階数を決め、$clicks だけで出し分ける -->
 <div class="repo">
-  <div class="repo-root">📁 misorairo-infra/</div>
+  <div class="repo-root">misorairo-infra/</div>
   <div class="repo-row fade" :class="{ off: !($clicks >= 1), hl: $clicks === 1 }">
     <span class="repo-path">├─ docs/adr/</span>
     <span class="repo-count">18 本</span>
@@ -299,14 +299,14 @@ clicks: 6
 // VM / LXC（箱だけ。中身は出さない）と、それぞれがつながるネットワーク
 // 出典: misorairo-infra の terraform/*（LAN は vmbr0、msauth / msmgmt は network スタックの SDN）
 const vms = [
-  { name: 'Runner', n: '×9', icon: '🏃', nets: ['lan', 'mgmt'] },
-  { name: 'auth', icon: '🔐', nets: ['lan', 'auth'] },
-  { name: 'auth-db', icon: '🐘', nets: ['lan', 'auth'] },
-  { name: 'Vault', icon: '🗝️', nets: ['lan'] },
-  { name: 'cloudflared', n: '×2', icon: '🚇', nets: ['lan'], tunnel: true },
-  { name: 'Garage', n: '×3', icon: '🪣', nets: ['lan'] },
-  { name: 'Vaultwarden', icon: '🔑', nets: ['lan'] },
-  { name: 'EVE-NG', icon: '🧪', nets: ['lan'] },
+  { name: 'Runner', n: '×9', nets: ['lan', 'mgmt'] },
+  { name: 'auth', nets: ['lan', 'auth'] },
+  { name: 'auth-db', nets: ['lan', 'auth'] },
+  { name: 'Vault', nets: ['lan'] },
+  { name: 'cloudflared', n: '×2', nets: ['lan'], tunnel: true },
+  { name: 'Garage', n: '×3', nets: ['lan'] },
+  { name: 'Vaultwarden', nets: ['lan'] },
+  { name: 'EVE-NG', nets: ['lan'] },
 ]
 // step = そのネットワークがつながるクリック番号（上から順に 1 つずつ）
 const nets = [
@@ -324,18 +324,18 @@ function seg(vm, r) {
 
 <div class="netmap">
   <div class="nm-label fade" :class="{ off: !($clicks >= 5) }">外から</div>
-  <div class="nm-cf fade" :class="{ off: !($clicks >= 5), hl: $clicks === 5 }">🌐 インターネット → ☁️ Cloudflare（Tunnel / Access）→ cloudflared だけが入口</div>
+  <div class="nm-cf fade" :class="{ off: !($clicks >= 5), hl: $clicks === 5 }">インターネット → Cloudflare（Tunnel / Access）→ cloudflared だけが入口</div>
   <div></div>
   <div v-for="(vm, i) in vms" :key="'cf' + i" class="nm-cell nm-cfstub">
     <div v-if="vm.tunnel" class="seg full cf" :class="{ on: $clicks >= 5 }"></div>
   </div>
   <div class="nm-label">VM / LXC</div>
   <div v-for="(vm, i) in vms" :key="'vm' + i" class="nm-vm fade" :class="{ off: !($clicks >= 1), hl: $clicks === 1 }" :style="{ transitionDelay: ($clicks === 1 ? i * 60 : 0) + 'ms' }">
-    <span class="nm-icon">{{ vm.icon }}</span>{{ vm.name }}<small v-if="vm.n"> {{ vm.n }}</small>
+    {{ vm.name }}<small v-if="vm.n"> {{ vm.n }}</small>
   </div>
   <template v-for="(net, r) in nets" :key="net.id">
     <div class="nm-label fade" :class="[net.id, { off: !($clicks >= net.step), hl: $clicks === net.step }]">{{ net.label }}<small>{{ net.sub }}</small></div>
-    <div v-for="(vm, i) in vms" :key="net.id + i" class="nm-cell" :class="net.id" :style="{ '--i': i }">
+    <div v-for="(vm, i) in vms" :key="net.id + i" class="nm-cell" :class="[net.id, { now: $clicks === net.step }]" :style="{ '--i': i }">
       <div class="bus" :class="{ on: $clicks >= net.step }"></div>
       <div v-if="seg(vm, r).top" class="seg top" :class="{ on: $clicks >= seg(vm, r).top }"></div>
       <div v-if="seg(vm, r).bot" class="seg bot" :class="{ on: $clicks >= seg(vm, r).bot }"></div>
@@ -343,7 +343,7 @@ function seg(vm, r) {
     </div>
   </template>
   <div class="nm-label">Proxmox</div>
-  <div class="nm-pve fade" :class="{ off: !($clicks >= 1) }">🖥️ altair・deneb・vega の 3 ノード（HA）＋ 🗄️ Synology NFS</div>
+  <div class="nm-pve fade" :class="{ off: !($clicks >= 1) }">altair・deneb・vega の 3 ノード（HA）＋ Synology NFS</div>
 </div>
 
 <div class="arch-cap fade" :class="{ off: !($clicks >= 6) }">VM もネットワークも Cloudflare も、全部 Terraform</div>
@@ -356,31 +356,26 @@ clicks: 6
 
 <div class="cd">
   <div class="cd-step fade" :class="{ off: !($clicks >= 1), hl: $clicks === 1 }">
-    <div class="icon">✍️</div>
     <div class="label">PR を出す</div>
     <div class="sub">設計は ADR に書く</div>
   </div>
   <div class="cd-arrow fade" :class="{ off: !($clicks >= 2) }">→</div>
   <div class="cd-step fade" :class="{ off: !($clicks >= 2), hl: $clicks === 2 }">
-    <div class="icon">🔍</div>
     <div class="label">plan / check</div>
     <div class="sub">Runner が差分を PR にコメント</div>
   </div>
   <div class="cd-arrow fade" :class="{ off: !($clicks >= 3) }">→</div>
   <div class="cd-step fade" :class="{ off: !($clicks >= 3), hl: $clicks === 3 }">
-    <div class="icon">✅</div>
     <div class="label">マージ</div>
     <div class="sub">main へ</div>
   </div>
   <div class="cd-arrow fade" :class="{ off: !($clicks >= 4) }">→</div>
   <div class="cd-step fade" :class="{ off: !($clicks >= 4), hl: $clicks === 4 }">
-    <div class="icon">🚀</div>
     <div class="label">terraform apply</div>
     <div class="sub">network → auth → … を順に<br>state は Cloudflare R2</div>
   </div>
   <div class="cd-arrow fade" :class="{ off: !($clicks >= 5) }">→</div>
   <div class="cd-step fade" :class="{ off: !($clicks >= 5), hl: $clicks === 5 }">
-    <div class="icon">⚙️</div>
     <div class="label">Ansible</div>
     <div class="sub">VM の中身を反映</div>
   </div>

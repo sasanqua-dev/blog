@@ -1,75 +1,149 @@
-/* このデッキ専用のスタイル（slides.md 内の <style> はそのスライドにしか効かないためここに置く） */
-.slidev-layout .note {
-	margin-top: 22px;
-	padding: 12px 18px;
-	font-size: 0.8em;
-	color: var(--s-muted);
-	border-left: 6px solid var(--s-line);
+/* このデッキ専用のスタイル（slides.md 内の <style> はそのスライドにしか効かないためここに置く）
+ * 色はテーマの青（--s-accent / --s-accent-dark）を 1 色だけ使い、あとは文字色・グレー・白で組む。
+ * 強調は枠線の色を青にするだけ（影・グロー・背景の色付けはしない）。 */
+
+/* ── 共通の部品 ── */
+.slidev-layout .fade { transition: opacity 0.4s, transform 0.4s, border-color 0.3s; }
+.slidev-layout .fade.off { opacity: 0; transform: translateY(10px); }
+/* 今のクリックで出た／注目している要素 */
+.slidev-layout .hl { border-color: var(--s-accent) !important; }
+
+.slidev-layout .label { font-weight: 700; }
+.slidev-layout .sub { color: var(--s-muted); font-size: 0.9em; }
+
+/* コードは色分けしない（行のハイライトだけで追えるようにする） */
+.slidev-layout .slidev-code span {
+	--shiki-light: var(--s-text) !important;
+	color: var(--s-text) !important;
 }
+
+/* ── Terraform / Ansible: 左にコード・右にリソース（コードのハイライトと連動） ── */
+.slidev-layout .pair {
+	display: grid;
+	grid-template-columns: 1.15fr 1fr;
+	gap: 28px;
+	align-items: start;
+}
+/* Slidev はコードの文字サイズを変数で固定しているので、変数ごと上書きする */
+.slidev-layout .pair-code {
+	--slidev-code-font-size: 19px;
+	--slidev-code-line-height: 1.55;
+}
+.slidev-layout .pair-res {
+	padding: 14px 18px 18px;
+	min-height: 380px;
+	background: #fff;
+	border: 2px dashed var(--s-line);
+	border-radius: 14px;
+	font-size: 0.6em;
+	transition: border-color 0.4s;
+}
+.slidev-layout .pair-res.done { border: 2px solid var(--s-accent); }
+.slidev-layout .cloud-label {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 10px;
+	font-weight: 700;
+	color: var(--s-muted);
+}
+.slidev-layout .done-badge {
+	opacity: 0;
+	color: var(--s-accent-dark);
+	transition: opacity 0.4s;
+}
+.slidev-layout .pair-res.done .done-badge { opacity: 1; }
+
+/* 出現前は透明＋少し下に。on で出現、active で今のハイライト行に対応する部分を強調 */
+.slidev-layout .rbox,
+.slidev-layout .chip {
+	opacity: 0;
+	transform: translateY(10px);
+	transition: opacity 0.45s, transform 0.45s, border-color 0.3s;
+}
+.slidev-layout .rbox.on,
+.slidev-layout .chip.on { opacity: 1; transform: none; }
+.slidev-layout .rbox.active,
+.slidev-layout .chip.active,
+.slidev-layout .srv.active { border-color: var(--s-accent); }
+.slidev-layout .rbox {
+	padding: 10px 14px 14px;
+	background: #fff;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+}
+.slidev-layout .rbox.subnet,
+.slidev-layout .rbox.ec2 { margin-top: 10px; }
+.slidev-layout .rbox.ec2 { text-align: center; }
+.slidev-layout .rname { font-weight: 700; }
+.slidev-layout .rname code { font-size: 0.9em; }
+.slidev-layout .cidr { margin-left: 0.6em; font-weight: 400; color: var(--s-muted); font-size: 0.9em; }
+.slidev-layout .spec { color: var(--s-muted); }
+
+.slidev-layout .hosts { display: flex; flex-direction: column; gap: 10px; }
+.slidev-layout .srv {
+	padding: 8px 12px;
+	background: #fff;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+	transition: opacity 0.4s, border-color 0.3s;
+}
+.slidev-layout .srv.dim { opacity: 0.35; }
+.slidev-layout .srv-head { font-weight: 700; }
+.slidev-layout .grp { margin-left: 0.4em; color: var(--s-muted); font-weight: 400; }
+.slidev-layout .srv .chip {
+	display: inline-block;
+	margin: 6px 6px 0 0;
+	padding: 2px 10px;
+	border: 2px solid var(--s-line);
+	border-radius: 999px;
+	font-size: 0.9em;
+}
+
+/* ── Ansible: GitHub → self-hosted Runner → SSH → サーバ ── */
 .slidev-layout .ansible {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 14px;
-	margin-top: 30px;
+	gap: 10px;
 }
 .slidev-layout .node {
 	flex: 1;
 	min-width: 0;
+	padding: 12px 10px;
 	text-align: center;
-	padding: 22px 14px;
 	background: #fff;
-	border: 3px solid var(--s-sky);
-	border-radius: 20px;
-	font-size: 0.8em;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+	font-size: 0.6em;
+	transition: border-color 0.3s;
 }
-.slidev-layout .icon { font-size: 2em; line-height: 1.2; }
-.slidev-layout .label { font-weight: 700; color: var(--s-accent-dark); }
-.slidev-layout .sub { color: var(--s-muted); font-size: 0.9em; }
+.slidev-layout .node.github { flex: 0.75; }
 .slidev-layout .link {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	width: 140px;
-	font-size: 0.75em;
-	color: var(--s-accent-dark);
+	width: 96px;
+	font-size: 0.5em;
 	font-weight: 700;
 }
 .slidev-layout .link .line {
+	position: relative;
 	width: 100%;
-	height: 4px;
-	background: var(--s-accent);
-	border-radius: 2px;
+	height: 3px;
 	margin-top: 6px;
+	background: var(--s-text);
 }
-.slidev-layout .tasks { margin-top: 12px; text-align: left; font-size: 0.9em; }
-.slidev-layout .task {
-	margin: 6px 0;
-	padding: 6px 10px;
-	background: #f0f8fc;
-	border-radius: 10px;
-}
-/* ── Ansible: GitHub → self-hosted Runner → SSH → サーバ ── */
-.slidev-layout .link .line { position: relative; }
 .slidev-layout .link .line::after {
 	content: '';
 	position: absolute;
 	right: -4px;
 	top: 50%;
 	transform: translateY(-50%);
-	border-left: 10px solid var(--s-accent);
-	border-top: 7px solid transparent;
-	border-bottom: 7px solid transparent;
+	border-left: 9px solid var(--s-text);
+	border-top: 6px solid transparent;
+	border-bottom: 6px solid transparent;
 }
-.slidev-layout .ansible.gh { gap: 10px; margin-top: 0; }
-.slidev-layout .ansible.gh .node {
-	font-size: 0.6em;
-	padding: 12px 10px;
-	transition: box-shadow 0.3s, border-color 0.3s, background 0.3s;
-}
-.slidev-layout .ansible.gh .node.github { flex: 0.75; border-color: #1e1e1e; }
-.slidev-layout .ansible.gh .icon { font-size: 1.6em; }
-.slidev-layout .ansible.gh .link { width: 96px; font-size: 0.5em; }
 .slidev-layout .link-sub {
 	margin-top: 4px;
 	font-weight: 400;
@@ -81,39 +155,82 @@
 .slidev-layout .homenet {
 	flex: 2.6;
 	padding: 8px 12px 12px;
-	border: 3px dashed var(--s-sky);
-	border-radius: 18px;
-	background: #f3f9fd;
+	border: 2px dashed var(--s-line);
+	border-radius: 14px;
 }
-.slidev-layout .homenet-label {
-	margin-bottom: 6px;
-	font-size: 0.5em;
+.slidev-layout .homenet-label { margin-bottom: 6px; font-size: 0.5em; font-weight: 700; }
+.slidev-layout .homenet-sub { margin-left: 0.5em; font-weight: 400; color: var(--s-muted); }
+.slidev-layout .homenet-body { display: flex; align-items: center; gap: 10px; }
+.slidev-layout .tasks { margin-top: 6px; text-align: left; font-size: 0.85em; }
+.slidev-layout .task { margin: 4px 0; padding: 3px 8px; border-left: 3px solid var(--s-line); }
+
+/* 実行中の Runner は枠が青、SSH の線は流れる。終わったらサーバの枠が青になる */
+.slidev-layout .node.busy,
+.slidev-layout .node.ok { border-color: var(--s-accent); }
+.slidev-layout .link.running .line {
+	background: repeating-linear-gradient(90deg, var(--s-accent) 0 12px, transparent 12px 20px);
+	background-size: 20px 100%;
+	animation: line-flow 0.6s linear infinite;
+}
+@keyframes line-flow { to { background-position: 20px 0; } }
+
+/* ansible-playbook のログ。行が出るたびにタイプされるように左から現れる */
+.slidev-layout .term {
+	margin-top: 14px;
+	padding: 0 16px 10px;
+	min-height: 205px;
+	background: #26292d;
+	color: #e8e8e8;
+	border-radius: 10px;
+	font-family: 'Fira Code', ui-monospace, monospace;
+	font-size: 15px;
+	line-height: 1.55;
+	text-align: left;
+}
+.slidev-layout .term-bar {
+	padding: 7px 0;
+	margin-bottom: 4px;
+	color: #9a9a9a;
+	font-size: 12px;
+	font-family: -apple-system, 'Hiragino Sans', sans-serif;
+}
+.slidev-layout .term-line { white-space: pre; overflow: hidden; }
+.slidev-layout .term-line:not(.slidev-vclick-hidden) { animation: term-typing 0.5s steps(40, end); }
+@keyframes term-typing {
+	from { clip-path: inset(0 100% 0 0); }
+	to { clip-path: inset(0 0 0 0); }
+}
+
+/* ── Terraform → Ansible の流れ ── */
+.slidev-layout .pipeline {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin-top: 10px;
+}
+.slidev-layout .step {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	padding: 14px 22px;
+	background: #fff;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+	font-size: 0.9em;
+}
+.slidev-layout .num {
+	flex: 0 0 auto;
+	width: 1.8em;
 	font-weight: 700;
 	color: var(--s-accent-dark);
 }
-.slidev-layout .homenet-sub { margin-left: 0.5em; font-weight: 400; color: var(--s-muted); }
-.slidev-layout .homenet-body { display: flex; align-items: center; gap: 10px; }
-.slidev-layout .ansible.gh .tasks { margin-top: 6px; font-size: 0.85em; }
-.slidev-layout .ansible.gh .task { margin: 4px 0; padding: 3px 8px; }
-.slidev-layout .task.run { color: #2e8f63; }
-.slidev-layout .fade { transition: opacity 0.4s, transform 0.4s, box-shadow 0.3s, border-color 0.3s, background 0.3s; }
-.slidev-layout .fade.off { opacity: 0; transform: translateY(10px); }
-/* 今のクリックで出た／注目している要素 */
-.slidev-layout .hl {
-	border-color: var(--s-accent) !important;
-	box-shadow: 0 0 0 5px rgba(42, 155, 216, 0.3);
-}
 
 /* ── 実際に見てみよう: リポジトリ構成 ── */
-.slidev-layout .repo {
-	margin-top: 10px;
-	font-size: 0.8em;
-}
+.slidev-layout .repo { margin-top: 10px; font-size: 0.8em; }
 .slidev-layout .repo-root {
 	margin-bottom: 10px;
 	font-family: 'Fira Code', ui-monospace, monospace;
 	font-weight: 700;
-	color: var(--s-accent-dark);
 }
 .slidev-layout .repo-row {
 	display: grid;
@@ -124,34 +241,19 @@
 	padding: 10px 16px;
 	background: #fff;
 	border: 2px solid var(--s-line);
-	border-radius: 14px;
+	border-radius: 12px;
 }
 .slidev-layout .repo-path { font-family: 'Fira Code', ui-monospace, monospace; font-weight: 700; white-space: nowrap; }
-.slidev-layout .repo-count {
-	justify-self: start;
-	white-space: nowrap;
-	padding: 0 0.6em;
-	border-radius: 999px;
-	background: var(--s-accent);
-	color: #fff;
-	font-weight: 700;
-	font-size: 0.85em;
-}
+.slidev-layout .repo-count { white-space: nowrap; font-weight: 700; color: var(--s-accent-dark); }
 .slidev-layout .repo-desc { color: var(--s-muted); font-size: 0.85em; }
 
 /* ── 実際に見てみよう: 構成図（VM を並べ、ネットワークを 1 つずつつなぐ） ── */
 .slidev-layout .netmap {
 	display: grid;
 	grid-template-columns: 170px repeat(8, 1fr);
-	column-gap: 0;
-	row-gap: 0;
 	align-items: stretch;
 	font-size: 19px;
 	line-height: 1.3;
-	--c-lan: #2a9bd8;
-	--c-auth: #8b5cf6;
-	--c-mgmt: #f08c2e;
-	--c-cf: #f6a038;
 }
 .slidev-layout .nm-label {
 	display: flex;
@@ -159,65 +261,55 @@
 	justify-content: center;
 	padding-right: 10px;
 	font-weight: 700;
-	color: var(--s-accent-dark);
 }
 .slidev-layout .nm-label small { font-weight: 400; color: var(--s-muted); font-size: 0.8em; }
-.slidev-layout .nm-label.lan { color: var(--c-lan); }
-.slidev-layout .nm-label.auth { color: var(--c-auth); }
-.slidev-layout .nm-label.mgmt { color: var(--c-mgmt); }
-.slidev-layout .nm-label.hl { box-shadow: none; text-decoration: underline 3px; text-underline-offset: 4px; }
-.slidev-layout .nm-cf {
+.slidev-layout .nm-label.hl { color: var(--s-accent-dark); }
+.slidev-layout .nm-cf,
+.slidev-layout .nm-pve {
 	grid-column: 2 / -1;
 	padding: 6px 14px;
 	text-align: center;
 	font-weight: 700;
-	background: #fff4e5;
-	border: 2px solid var(--c-cf);
+	background: #fff;
+	border: 2px solid var(--s-line);
 	border-radius: 12px;
 }
+.slidev-layout .nm-pve { margin-top: 4px; }
 .slidev-layout .nm-vm {
 	margin: 0 4px;
 	padding: 8px 4px;
 	text-align: center;
 	background: #fff;
-	border: 2px solid var(--s-sky);
+	border: 2px solid var(--s-line);
 	border-radius: 12px;
 	font-weight: 700;
 	white-space: nowrap;
 }
 .slidev-layout .nm-vm small { color: var(--s-muted); }
-.slidev-layout .nm-icon { display: block; font-size: 1.5em; }
-.slidev-layout .nm-pve {
-	grid-column: 2 / -1;
-	margin-top: 4px;
-	padding: 8px 14px;
-	text-align: center;
-	font-weight: 700;
-	background: #f7f5ff;
-	border: 2px solid #b9a8ef;
-	border-radius: 12px;
-}
-/* 線の部品。on になると伸びる */
-.slidev-layout .nm-cell { position: relative; height: 56px; }
+/* 線の部品。on になると伸びる。今つないでいるネットワークだけ青、それ以外は文字色 */
+.slidev-layout .nm-cell { position: relative; height: 56px; color: var(--s-text); }
+.slidev-layout .nm-cell.now { color: var(--s-accent); }
 .slidev-layout .nm-cfstub { height: 24px; }
 .slidev-layout .nm-cell .bus {
 	position: absolute;
 	left: 0;
 	right: 0;
 	top: 50%;
-	height: 4px;
-	margin-top: -2px;
+	height: 3px;
+	margin-top: -1.5px;
+	background: currentColor;
 	transform: scaleX(0);
 	transform-origin: left;
-	transition: transform 0.25s linear;
+	transition: transform 0.25s linear, background 0.3s;
 }
 /* 左から右へ、セルごとに順番に伸ばして 1 本の線に見せる */
-.slidev-layout .nm-cell .bus.on { transform: scaleX(1); transition-delay: calc(var(--i) * 0.08s); }
+.slidev-layout .nm-cell .bus.on { transform: scaleX(1); transition-delay: calc(var(--i) * 0.08s), 0s; }
 .slidev-layout .nm-cell .seg {
 	position: absolute;
 	left: 50%;
-	width: 4px;
-	margin-left: -2px;
+	width: 3px;
+	margin-left: -1.5px;
+	background: var(--s-muted);
 	transform: scaleY(0);
 	transform-origin: top;
 	transition: transform 0.25s;
@@ -232,9 +324,9 @@
 	position: absolute;
 	left: 50%;
 	top: 50%;
-	width: 14px;
-	height: 14px;
-	margin: -7px 0 0 -7px;
+	width: 12px;
+	height: 12px;
+	margin: -6px 0 0 -6px;
 	border-radius: 50%;
 	background: #fff;
 	border: 3px solid currentColor;
@@ -242,19 +334,11 @@
 	transition: transform 0.25s;
 }
 .slidev-layout .nm-cell .dot.on { transform: scale(1); transition-delay: calc(0.95s + var(--i) * 0.08s); }
-.slidev-layout .nm-cell.lan { color: var(--c-lan); }
-.slidev-layout .nm-cell.auth { color: var(--c-auth); }
-.slidev-layout .nm-cell.mgmt { color: var(--c-mgmt); }
-.slidev-layout .nm-cell .bus { background: currentColor; }
-/* 縦線は、VM から下りてくる線なので一色（中立の色）にする */
-.slidev-layout .nm-cell .seg { background: #9aa8b4; }
-.slidev-layout .nm-cell .seg.cf { background: var(--c-cf); }
 .slidev-layout .arch-cap {
 	margin-top: 14px;
 	text-align: center;
 	font-size: 0.75em;
 	font-weight: 700;
-	color: var(--s-accent-dark);
 }
 
 /* ── 実際に見てみよう: PR から適用まで ── */
@@ -270,199 +354,8 @@
 	padding: 16px 8px;
 	text-align: center;
 	background: #fff;
-	border: 3px solid var(--s-sky);
-	border-radius: 18px;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
 	font-size: 0.55em;
 }
-.slidev-layout .cd-arrow {
-	align-self: center;
-	font-size: 1.2em;
-	font-weight: 700;
-	color: var(--s-accent);
-}
-
-/* 実行中の Runner は脈打ち、SSH の線は流れる。終わったらサーバが緑になる */
-.slidev-layout .node.busy {
-	border-color: var(--s-accent);
-	animation: node-pulse 1.2s ease-in-out infinite;
-}
-@keyframes node-pulse {
-	0%, 100% { box-shadow: 0 0 0 4px rgba(42, 155, 216, 0.3); }
-	50% { box-shadow: 0 0 0 10px rgba(42, 155, 216, 0.1); }
-}
-.slidev-layout .link.running .line {
-	background: repeating-linear-gradient(90deg, var(--s-accent) 0 12px, transparent 12px 20px);
-	background-size: 20px 100%;
-	animation: line-flow 0.6s linear infinite;
-}
-@keyframes line-flow { to { background-position: 20px 0; } }
-.slidev-layout .node.ok {
-	border-color: #3fb27f;
-	background: #f1fbf6;
-	box-shadow: 0 0 0 5px rgba(63, 178, 127, 0.2);
-}
-
-/* ansible-playbook のログ。行が出るたびにタイプされるように左から現れる */
-.slidev-layout .term {
-	margin-top: 14px;
-	padding: 0 16px 10px;
-	min-height: 205px;
-	background: #1f2430;
-	color: #d6deeb;
-	border-radius: 12px;
-	font-family: 'Fira Code', ui-monospace, monospace;
-	font-size: 15px;
-	line-height: 1.55;
-	text-align: left;
-}
-.slidev-layout .term-bar {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	padding: 7px 0;
-	margin-bottom: 4px;
-	color: #8a93a6;
-	font-size: 12px;
-	font-family: -apple-system, 'Hiragino Sans', sans-serif;
-}
-.slidev-layout .term-bar span { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
-.slidev-layout .term-bar span:nth-child(2) { background: #febc2e; }
-.slidev-layout .term-bar span:nth-child(3) { background: #28c840; }
-.slidev-layout .term-line { white-space: pre; overflow: hidden; }
-.slidev-layout .term-line:not(.slidev-vclick-hidden) { animation: term-typing 0.5s steps(40, end); }
-@keyframes term-typing {
-	from { clip-path: inset(0 100% 0 0); }
-	to { clip-path: inset(0 0 0 0); }
-}
-.slidev-layout .t-prompt { color: #7fdbca; }
-.slidev-layout .t-head { color: #82aaff; }
-.slidev-layout .t-changed { color: #ffcb6b; }
-.slidev-layout .t-ok { color: #addb67; }
-
-.slidev-layout .pipeline {
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-	margin-top: 10px;
-}
-.slidev-layout .step {
-	display: flex;
-	align-items: center;
-	gap: 18px;
-	padding: 14px 22px;
-	background: #fff;
-	border: 2px solid var(--s-line);
-	border-radius: 16px;
-	font-size: 0.9em;
-}
-.slidev-layout .num {
-	flex: 0 0 auto;
-	width: 1.8em;
-	height: 1.8em;
-	line-height: 1.8em;
-	text-align: center;
-	border-radius: 50%;
-	background: var(--s-accent);
-	color: #fff;
-	font-weight: 700;
-}
-
-/* ── 左にコード・右にリソース（コードのハイライトと連動） ── */
-.slidev-layout .pair {
-	display: grid;
-	grid-template-columns: 1.15fr 1fr;
-	gap: 28px;
-	align-items: start;
-}
-/* Slidev はコードの文字サイズを変数で固定しているので、変数ごと上書きする */
-.slidev-layout .pair-code {
-	--slidev-code-font-size: 19px;
-	--slidev-code-line-height: 1.55;
-}
-.slidev-layout .pair-res {
-	position: relative;
-	padding: 14px 18px 18px;
-	min-height: 380px;
-	background: #fff;
-	border: 2px dashed var(--s-line);
-	border-radius: 18px;
-	font-size: 0.6em;
-	transition: border-color 0.4s, box-shadow 0.4s;
-}
-.slidev-layout .pair-res.done {
-	border: 2px solid #3fb27f;
-	box-shadow: 0 0 0 6px rgba(63, 178, 127, 0.15);
-}
-.slidev-layout .cloud-label {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-bottom: 10px;
-	font-weight: 700;
-	color: var(--s-muted);
-}
-.slidev-layout .done-badge {
-	opacity: 0;
-	color: #2e8f63;
-	transition: opacity 0.4s;
-}
-.slidev-layout .pair-res.done .done-badge { opacity: 1; }
-
-/* 出現前は透明＋少し下に。on で出現、active で今のハイライト行に対応する部分を強調 */
-.slidev-layout .rbox,
-.slidev-layout .chip {
-	opacity: 0;
-	transform: translateY(10px) scale(0.97);
-	transition: opacity 0.45s, transform 0.45s, box-shadow 0.3s, border-color 0.3s;
-}
-.slidev-layout .rbox.on,
-.slidev-layout .chip.on { opacity: 1; transform: none; }
-.slidev-layout .rbox.active,
-.slidev-layout .chip.active,
-.slidev-layout .srv.active {
-	border-color: var(--s-accent);
-	box-shadow: 0 0 0 5px rgba(42, 155, 216, 0.3);
-}
-.slidev-layout .rbox {
-	padding: 10px 14px 14px;
-	border: 2px solid var(--s-sky);
-	border-radius: 14px;
-}
-.slidev-layout .rbox.vpc { background: #f3f9fd; }
-.slidev-layout .rbox.subnet { margin-top: 10px; background: #e6f1f8; }
-.slidev-layout .rbox.ec2 { margin-top: 10px; background: #fff; text-align: center; }
-.slidev-layout .rname { font-weight: 700; color: var(--s-accent-dark); }
-.slidev-layout .rname code { font-size: 0.9em; }
-.slidev-layout .cidr { margin-left: 0.6em; font-weight: 400; color: var(--s-muted); font-size: 0.9em; }
-.slidev-layout .spec { color: var(--s-muted); }
-
-.slidev-layout .hosts { display: flex; flex-direction: column; gap: 10px; }
-.slidev-layout .srv {
-	padding: 8px 12px;
-	border: 2px solid var(--s-line);
-	border-radius: 12px;
-	background: #fafcfe;
-	transition: opacity 0.4s, border-color 0.3s, box-shadow 0.3s, background 0.3s;
-}
-.slidev-layout .srv.target { border-color: var(--s-sky); background: #fff; }
-.slidev-layout .srv.dim { opacity: 0.35; }
-.slidev-layout .srv-head { font-weight: 700; }
-.slidev-layout .grp {
-	margin-left: 0.4em;
-	padding: 0 0.5em;
-	border-radius: 0.5em;
-	background: #e6f1f8;
-	color: var(--s-accent-dark);
-	font-size: 0.85em;
-	font-weight: 600;
-}
-.slidev-layout .srv .chip {
-	display: inline-block;
-	margin: 6px 6px 0 0;
-	padding: 2px 10px;
-	border: 2px solid var(--s-line);
-	border-radius: 999px;
-	background: #f0f8fc;
-	font-size: 0.9em;
-}
-.slidev-layout .chip.run { color: #2e8f63; }
+.slidev-layout .cd-arrow { align-self: center; font-size: 1.2em; color: var(--s-muted); }
