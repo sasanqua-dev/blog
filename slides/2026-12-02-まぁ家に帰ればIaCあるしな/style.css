@@ -1,0 +1,400 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+
+/* このデッキ専用のスタイル（slides.md 内の <style> はそのスライドにしか効かないためここに置く）
+ * 色はテーマの青（--s-accent / --s-accent-dark）を 1 色だけ使い、あとは文字色・グレー・白で組む。
+ * 強調は枠線の色を青にするだけ（影・グロー・背景の色付けはしない）。 */
+
+/* ── 共通の部品 ── */
+.slidev-layout .fade { transition: opacity 0.4s, transform 0.4s, border-color 0.3s; }
+.slidev-layout .fade.off { opacity: 0; transform: translateY(10px); }
+/* 今のクリックで出た／注目している要素 */
+.slidev-layout .hl { border-color: var(--s-accent) !important; }
+
+.slidev-layout .label { font-weight: 700; }
+.slidev-layout .sub { color: var(--s-muted); font-size: 0.9em; }
+
+/* コードは色分けしない（行のハイライトだけで追えるようにする） */
+.slidev-layout .slidev-code span {
+	--shiki-light: var(--s-text) !important;
+	color: var(--s-text) !important;
+}
+
+/* ── Terraform / Ansible: 左にコード・右にリソース（コードのハイライトと連動） ── */
+.slidev-layout .pair {
+	display: grid;
+	grid-template-columns: 1.15fr 1fr;
+	gap: 28px;
+	align-items: start;
+}
+/* Slidev はコードの文字サイズを変数で固定しているので、変数ごと上書きする */
+.slidev-layout .pair-code {
+	--slidev-code-font-size: 19px;
+	--slidev-code-line-height: 1.55;
+}
+.slidev-layout .pair-res {
+	padding: 14px 18px 18px;
+	min-height: 380px;
+	background: #fff;
+	border: 2px dashed var(--s-line);
+	border-radius: 14px;
+	font-size: 0.6em;
+	transition: border-color 0.4s;
+}
+.slidev-layout .pair-res.done { border: 2px solid var(--s-accent); }
+.slidev-layout .cloud-label {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 10px;
+	font-weight: 700;
+	color: var(--s-muted);
+}
+.slidev-layout .done-badge {
+	opacity: 0;
+	color: var(--s-accent-dark);
+	transition: opacity 0.4s;
+}
+.slidev-layout .pair-res.done .done-badge { opacity: 1; }
+
+/* 出現前は透明＋少し下に。on で出現、active で今のハイライト行に対応する部分を強調 */
+.slidev-layout .rbox,
+.slidev-layout .chip {
+	opacity: 0;
+	transform: translateY(10px);
+	transition: opacity 0.45s, transform 0.45s, border-color 0.3s;
+}
+.slidev-layout .rbox.on,
+.slidev-layout .chip.on { opacity: 1; transform: none; }
+.slidev-layout .rbox.active,
+.slidev-layout .chip.active,
+.slidev-layout .srv.active { border-color: var(--s-accent); }
+.slidev-layout .rbox {
+	padding: 10px 14px 14px;
+	background: #fff;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+}
+.slidev-layout .rbox.subnet,
+.slidev-layout .rbox.ec2 { margin-top: 10px; }
+.slidev-layout .rbox.ec2 { text-align: center; }
+.slidev-layout .rname { font-weight: 700; }
+.slidev-layout .rname code { font-size: 0.9em; }
+.slidev-layout .cidr { margin-left: 0.6em; font-weight: 400; color: var(--s-muted); font-size: 0.9em; }
+.slidev-layout .spec { color: var(--s-muted); }
+
+.slidev-layout .hosts { display: flex; flex-direction: column; gap: 10px; }
+.slidev-layout .srv {
+	padding: 8px 12px;
+	background: #fff;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+	transition: opacity 0.4s, border-color 0.3s;
+}
+.slidev-layout .srv.dim { opacity: 0.35; }
+.slidev-layout .srv-head { font-weight: 700; }
+.slidev-layout .grp { margin-left: 0.4em; color: var(--s-muted); font-weight: 400; }
+.slidev-layout .srv .chip {
+	display: inline-block;
+	margin: 6px 6px 0 0;
+	padding: 2px 10px;
+	border: 2px solid var(--s-line);
+	border-radius: 999px;
+	font-size: 0.9em;
+}
+
+/* ── Ansible: GitHub → self-hosted Runner → SSH → サーバ ── */
+.slidev-layout .ansible {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+}
+.slidev-layout .node {
+	flex: 1;
+	min-width: 0;
+	padding: 12px 10px;
+	text-align: center;
+	background: #fff;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+	font-size: 0.6em;
+	transition: border-color 0.3s;
+}
+.slidev-layout .node.github { flex: 0.75; }
+.slidev-layout .link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 96px;
+	font-size: 0.5em;
+	font-weight: 700;
+}
+.slidev-layout .link .line {
+	position: relative;
+	width: 100%;
+	height: 3px;
+	margin-top: 6px;
+	background: var(--s-text);
+}
+.slidev-layout .link .line::after {
+	content: '';
+	position: absolute;
+	right: -4px;
+	top: 50%;
+	transform: translateY(-50%);
+	border-left: 9px solid var(--s-text);
+	border-top: 6px solid transparent;
+	border-bottom: 6px solid transparent;
+}
+.slidev-layout .link-sub {
+	margin-top: 4px;
+	font-weight: 400;
+	color: var(--s-muted);
+	font-size: 0.85em;
+	text-align: center;
+	line-height: 1.3;
+}
+.slidev-layout .homenet {
+	flex: 2.6;
+	padding: 8px 12px 12px;
+	border: 2px dashed var(--s-line);
+	border-radius: 14px;
+}
+.slidev-layout .homenet-label { margin-bottom: 6px; font-size: 0.5em; font-weight: 700; }
+.slidev-layout .homenet-sub { margin-left: 0.5em; font-weight: 400; color: var(--s-muted); }
+.slidev-layout .homenet-body { display: flex; align-items: center; gap: 10px; }
+.slidev-layout .tasks { margin-top: 6px; text-align: left; font-size: 0.85em; }
+.slidev-layout .task { margin: 4px 0; padding: 3px 8px; border-left: 3px solid var(--s-line); }
+
+/* 実行中の Runner は枠が青、SSH の線は流れる。終わったらサーバの枠が青になる */
+.slidev-layout .node.busy,
+.slidev-layout .node.ok { border-color: var(--s-accent); }
+.slidev-layout .link.running .line {
+	background: repeating-linear-gradient(90deg, var(--s-accent) 0 12px, transparent 12px 20px);
+	background-size: 20px 100%;
+	animation: line-flow 0.6s linear infinite;
+}
+@keyframes line-flow { to { background-position: 20px 0; } }
+
+/* ansible-playbook のログ。行が出るたびにタイプされるように左から現れる */
+.slidev-layout .term {
+	margin-top: 14px;
+	padding: 0 16px 10px;
+	min-height: 205px;
+	background: #26292d;
+	color: #e8e8e8;
+	border-radius: 10px;
+	font-family: 'Fira Code', ui-monospace, monospace;
+	font-size: 15px;
+	line-height: 1.55;
+	text-align: left;
+}
+.slidev-layout .term-bar {
+	padding: 7px 0;
+	margin-bottom: 4px;
+	color: #9a9a9a;
+	font-size: 12px;
+	font-family: -apple-system, 'Hiragino Sans', sans-serif;
+}
+.slidev-layout .term-line { white-space: pre; overflow: hidden; }
+.slidev-layout .term-line:not(.slidev-vclick-hidden) { animation: term-typing 0.5s steps(40, end); }
+@keyframes term-typing {
+	from { clip-path: inset(0 100% 0 0); }
+	to { clip-path: inset(0 0 0 0); }
+}
+
+/* ── Terraform → Ansible の流れ ── */
+.slidev-layout .pipeline {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin-top: 10px;
+}
+.slidev-layout .step {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	padding: 14px 22px;
+	background: #fff;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+	font-size: 0.9em;
+}
+.slidev-layout .num {
+	flex: 0 0 auto;
+	width: 1.8em;
+	font-weight: 700;
+	color: var(--s-accent-dark);
+}
+
+/* ── 実際に見てみよう: 構成図（VM を並べ、ネットワークを 1 つずつつなぐ） ── */
+.slidev-layout .netmap {
+	display: grid;
+	grid-template-columns: 170px repeat(8, 1fr);
+	align-items: stretch;
+	font-size: 19px;
+	line-height: 1.3;
+}
+.slidev-layout .nm-label {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding-right: 10px;
+	font-weight: 700;
+}
+.slidev-layout .nm-label small { font-weight: 400; color: var(--s-muted); font-size: 0.8em; }
+.slidev-layout .nm-label.hl { color: var(--s-accent-dark); }
+.slidev-layout .nm-cf,
+.slidev-layout .nm-pve {
+	grid-column: 2 / -1;
+	padding: 6px 14px;
+	text-align: center;
+	font-weight: 700;
+	background: #fff;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+}
+.slidev-layout .nm-pve { margin-top: 4px; }
+.slidev-layout .nm-vm {
+	margin: 0 10px;
+	padding: 6px 4px;
+	text-align: center;
+	background: #fff;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.slidev-layout .nm-box { display: block; width: 30px; height: 30px; margin: 0 auto; color: var(--s-text); }
+/* 線の部品。on になると伸びる。今つないでいるネットワークだけ青、それ以外は文字色 */
+.slidev-layout .nm-cell { position: relative; height: 56px; color: var(--s-text); }
+.slidev-layout .nm-cell.now { color: var(--s-accent); }
+.slidev-layout .nm-cfstub { height: 20px; }
+.slidev-layout .nm-cell .bus {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	height: 3px;
+	margin-top: -1.5px;
+	background: currentColor;
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.25s linear, background 0.3s;
+}
+/* 左から右へ、セルごとに順番に伸ばして 1 本の線に見せる */
+.slidev-layout .nm-cell .bus.on { transform: scaleX(1); transition-delay: calc(var(--i) * 0.08s), 0s; }
+.slidev-layout .nm-cell .seg {
+	position: absolute;
+	left: 50%;
+	width: 3px;
+	margin-left: -1.5px;
+	background: var(--s-muted);
+	transform: scaleY(0);
+	transform-origin: top;
+	transition: transform 0.25s;
+}
+.slidev-layout .nm-cell .seg.top { top: 0; height: 50%; }
+.slidev-layout .nm-cell .seg.bot { top: 50%; height: 50%; }
+.slidev-layout .nm-cell .seg.full { top: 0; height: 100%; transform-origin: bottom; }
+/* 横線が引き終わってから、各 VM へ縦線を順に下ろす */
+.slidev-layout .nm-cell .seg.on { transform: scaleY(1); transition-delay: calc(0.7s + var(--i, 0) * 0.08s); }
+.slidev-layout .nm-cell .seg.cf.on { transition-delay: 0.3s; }
+.slidev-layout .nm-cell .dot {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 12px;
+	height: 12px;
+	margin: -6px 0 0 -6px;
+	border-radius: 50%;
+	background: #fff;
+	border: 3px solid currentColor;
+	transform: scale(0);
+	transition: transform 0.25s;
+}
+.slidev-layout .nm-cell .dot.on { transform: scale(1); transition-delay: calc(0.95s + var(--i) * 0.08s); }
+.slidev-layout .arch-cap {
+	margin-top: 14px;
+	text-align: center;
+	font-size: 0.75em;
+	font-weight: 700;
+}
+
+/* ── 実際に見てみよう: PR から適用まで ── */
+.slidev-layout .cd {
+	display: flex;
+	align-items: stretch;
+	gap: 8px;
+	margin: 20px 0 28px;
+}
+.slidev-layout .cd-step {
+	flex: 1;
+	min-width: 0;
+	padding: 16px 8px;
+	text-align: center;
+	background: #fff;
+	border: 2px solid var(--s-line);
+	border-radius: 12px;
+	font-size: 0.55em;
+}
+.slidev-layout .cd-arrow { align-self: center; font-size: 1.2em; color: var(--s-muted); }
+
+/* 使用サービス一覧（ロゴ付き箇条書き） */
+.slidev-layout .service-list {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px 40px;
+	font-size: 1.15em;
+	margin: 1.2em 0;
+}
+.slidev-layout .service-list li {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0;
+}
+/* ロゴが無くても名前の位置がそろうよう、アイコン枠の幅を固定する */
+.slidev-layout .service-list .icon {
+	flex: none;
+	width: 1.8em;
+	height: 1.6em;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.slidev-layout .service-list .icon img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+/* 余談ページ: アプリアイコンとアプリ名（紹介文は下に箇条書きで足す） */
+.slidev-layout .app-hero {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0.6em 0 1em;
+}
+.slidev-layout .app-hero img {
+	width: 2.2em;
+	height: 2.2em;
+	object-fit: contain;
+	flex: none;
+}
+.slidev-layout .app-name {
+	font-size: 1.6em;
+	font-weight: 700;
+}
+
+/* このデッキの本文フォントを Noto Sans JP に統一（テーマ側の指定より後に読まれるよう二重指定） */
+html body .slidev-layout {
+	font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* 強調（段落が <strong> だけの行）の前後にも余白を入れる */
+.slidev-layout p:has(> strong:only-child) {
+	margin: 1em 0;
+}

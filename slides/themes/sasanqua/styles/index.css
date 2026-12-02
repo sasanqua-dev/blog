@@ -1,0 +1,158 @@
+:root {
+	--s-accent: #2a9bd8;
+	--s-accent-dark: #1b6fa3;
+	--s-sky: #5bbcf2;
+	--s-text: #373c41;
+	--s-muted: #828c96;
+	--s-line: #d9e6ef;
+	/* 空色と相性のいい、ほのかに青みのある白 */
+	--s-bg: #f6fafd;
+}
+
+.slidev-layout {
+	background: var(--s-bg);
+	color: var(--s-text);
+	font-family: -apple-system, 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+	font-size: 34px;
+	line-height: 1.6;
+	/* 最下部のフッター（青線とその下の文字）を避けて下に余白を取る */
+	padding: 64px 92px 110px;
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+}
+
+/* h2 はスライド最上部に固定（本文は上詰め） */
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+	color: #1e1e1e;
+	font-weight: 700;
+	line-height: 1.3;
+	margin: 0 0 0.6em;
+}
+.slidev-layout h1 { font-size: 1.9em; color: var(--s-accent-dark); }
+.slidev-layout h2 {
+	font-size: 1.3em;
+	padding-bottom: 0.25em;
+	border-bottom: 2px solid var(--s-line);
+}
+.slidev-layout h3 { font-size: 1.05em; color: var(--s-accent); }
+
+.slidev-layout a { color: var(--s-accent); text-decoration: none; }
+.slidev-layout strong { color: var(--s-accent-dark); }
+.slidev-layout li::marker { color: var(--s-accent); }
+.slidev-layout blockquote {
+	border-left: 4px solid var(--s-accent);
+	color: var(--s-muted);
+	margin: 0;
+	padding: 0 1em;
+}
+.slidev-layout :not(pre) > code {
+	background: #e6f1f8;
+	color: var(--s-accent-dark);
+	border-radius: 4px;
+	padding: 0.05em 0.3em;
+}
+.slidev-layout pre { border-radius: 8px; font-size: 0.75em; }
+
+.slidev-layout ul { list-style: disc; padding-left: 1.4em; margin: 0; }
+.slidev-layout ol { list-style: decimal; padding-left: 1.4em; margin: 0; }
+
+/* 表紙の h2 は副題として扱う（下線なし・小さめ・控えめな色） */
+.slidev-layout.cover h2 {
+	border-bottom: none;
+	padding-bottom: 0;
+	margin: -0.2em 0 1em 1.2em;
+	font-size: 0.95em;
+	font-weight: 500;
+	color: var(--s-muted);
+}
+
+/* ── 部品 ─────────────────────────────────────────── */
+
+/* 用語・定義の強調: <div class="term"> … </div> */
+.slidev-layout .term {
+	margin: 0.4em 0 0.8em;
+	padding: 0.6em 1em;
+	text-align: center;
+	font-size: 1.15em;
+	background: #e6f1f8;
+	border-left: 8px solid var(--s-sky);
+	border-radius: 14px;
+}
+.slidev-layout .term p { margin: 0; }
+.slidev-layout .term strong { font-size: 1.25em; }
+
+/* 問いかけ: h3 の前に「Q」のバッジを付ける */
+.slidev-layout h3 { display: flex; align-items: center; gap: 0.5em; margin-top: 1em; }
+.slidev-layout h3::before {
+	content: 'Q';
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.6em;
+	height: 1.6em;
+	border-radius: 50%;
+	background: var(--s-sky);
+	color: #fff;
+	font-size: 0.85em;
+}
+
+/* 答え・結論: <div class="answer"> … </div> */
+.slidev-layout .answer {
+	margin-top: 0.4em;
+	padding: 0.7em 1.1em;
+	font-size: 1.1em;
+	font-weight: 700;
+	color: #fff;
+	background: var(--s-accent);
+	border-radius: 14px;
+}
+.slidev-layout .answer p { margin: 0; }
+
+/* 画像だけのスライド（本文が画像1枚だけ）は上下左右の中央に表示し、スライドに収まる大きさにする */
+.slidev-layout:has(> p:only-child > img:only-child) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.slidev-layout > p:only-child > img:only-child {
+	display: block;
+	max-width: 100%;
+	max-height: 540px; /* 720px - 上64px - 下110px（フッター分） */
+	object-fit: contain;
+	border-radius: 16px;
+}
+
+/* 「見出し + 画像1枚」のスライドは、見出しの下の領域の中央に画像を置く（収まらなければ縮小） */
+.slidev-layout:has(> h2:first-child + p:last-child > img:only-child) {
+	display: flex;
+	flex-direction: column;
+}
+.slidev-layout > h2:first-child + p:last-child:has(> img:only-child) {
+	flex: 1;
+	min-height: 0;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.slidev-layout > h2:first-child + p:last-child > img:only-child {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+/* 同じく、<img> を直接書いた場合（p で包まれない）も見出しの下の領域の中央に置く */
+.slidev-layout:has(> h2:first-child + img:last-child) {
+	display: flex;
+	flex-direction: column;
+}
+.slidev-layout > h2:first-child + img:last-child {
+	margin: auto;
+	width: auto;
+	max-width: 100%;
+	max-height: 440px; /* 見出しの下に残る高さ */
+	object-fit: contain;
+}

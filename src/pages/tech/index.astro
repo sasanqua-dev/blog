@@ -74,6 +74,7 @@ const posts = (await getCollection('tech')).sort((a, b) => b.data.pubDate.valueO
 				<a href="/">All</a>
 				<a href="/tech" class="active">Tech</a>
 				<a href="/blog">Blog</a>
+				<a href="/slides">Slides</a>
 			</nav>
 			<ul>
 				{posts.map((post) => (

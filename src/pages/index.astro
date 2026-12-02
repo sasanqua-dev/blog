@@ -8,7 +8,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 const tech = (await getCollection('tech')).map((p) => ({ ...p, category: 'tech' }));
 const blog = (await getCollection('blog')).map((p) => ({ ...p, category: 'blog' }));
-const posts = [...tech, ...blog].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const slides = (await getCollection('slides')).map((p) => ({ ...p, category: 'slides' }));
+const posts = [...tech, ...blog, ...slides].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
 <!doctype html>
@@ -85,12 +86,13 @@ const posts = [...tech, ...blog].sort((a, b) => b.data.pubDate.valueOf() - a.dat
 				<a href="/" class="active">All</a>
 				<a href="/tech">Tech</a>
 				<a href="/blog">Blog</a>
+				<a href="/slides">Slides</a>
 			</nav>
 			<ul>
 				{
 					posts.map((post) => (
 						<li>
-							<a href={`/article/${post.category}/${post.id}/`}>
+							<a href={post.category === 'slides' ? `/slides/${post.id}/` : `/article/${post.category}/${post.id}/`}>
 								<p class="date">
 									<FormattedDate date={post.data.pubDate} />
 								</p>

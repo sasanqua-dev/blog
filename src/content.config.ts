@@ -21,4 +21,18 @@ const blog = defineCollection({
 	schema: postSchema,
 });
 
-export const collections = { tech, blog };
+const slides = defineCollection({
+	loader: glob({
+		base: './slides',
+		pattern: '*/slides.md',
+		generateId: ({ entry }) => entry.split('/')[0],
+	}),
+	schema: z.object({
+		title: z.string(),
+		description: z.string().optional(),
+		pubDate: z.coerce.date(),
+		event: z.string().optional(),
+	}),
+});
+
+export const collections = { tech, blog, slides };
