@@ -74,6 +74,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueO
 				<a href="/">All</a>
 				<a href="/tech">Tech</a>
 				<a href="/blog" class="active">Blog</a>
+				<a href="/slides">Slides</a>
 			</nav>
 			<ul>
 				{posts.length === 0 ? (
