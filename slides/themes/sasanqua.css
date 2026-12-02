@@ -89,6 +89,9 @@ section::before {
 	pointer-events: none;
 }
 
+/* footer: frontmatter の footer（発表場所など）を左下の枠内に表示 */
+footer { left: 56px; bottom: 44px; }
+
 section::after {
 	color: var(--muted);
 	font-size: 0.55em;
@@ -103,4 +106,18 @@ footer {
 /* タイトルスライド: <!-- _class: lead --> （白地・青枠のまま中央寄せ） */
 section.lead {
 	align-content: center;
+}
+
+/* 表紙: 名前の右にアイコンを並べる */
+section.lead p img {
+	vertical-align: middle;
+	margin-left: 0.4em;
+	border-radius: 50%;
+}
+
+/* 自己紹介: アイコンを右上に配置 */
+section.profile p img {
+	float: right;
+	margin: 0 0 0 1em;
+	border-radius: 50%;
 }
