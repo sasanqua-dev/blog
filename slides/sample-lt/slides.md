@@ -1,11 +1,13 @@
 ---
 marp: true
-theme: default
+theme: sasanqua
 paginate: true
 title: サンプルLT
 description: スライド公開の動作確認用サンプルです。
 pubDate: 2026-12-02
 ---
+
+<!-- _class: lead -->
 
 # サンプルLT
 

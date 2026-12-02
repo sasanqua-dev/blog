@@ -24,9 +24,9 @@ for (const entry of readdirSync(srcDir, { withFileTypes: true })) {
 	const out = join(outDir, slug);
 	mkdirSync(out, { recursive: true });
 	cpSync(join(srcDir, slug), out, { recursive: true, filter: (p) => !p.endsWith('slides.md') });
-	execFileSync(marp, [input, '--html', '-o', join(out, 'index.html')], { stdio: 'inherit' });
+	execFileSync(marp, [input, '--theme-set', join(srcDir, 'themes'), '--html', '-o', join(out, 'index.html')], { stdio: 'inherit' });
 	if (process.env.SLIDES_PDF) {
-		execFileSync(marp, [input, '--pdf', '--allow-local-files', '-o', join(out, 'slides.pdf')], { stdio: 'inherit' });
+		execFileSync(marp, [input, '--theme-set', join(srcDir, 'themes'), '--pdf', '--allow-local-files', '-o', join(out, 'slides.pdf')], { stdio: 'inherit' });
 	}
 	console.log(`slides: ${slug}`);
 }
