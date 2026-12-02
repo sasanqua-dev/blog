@@ -10,19 +10,19 @@
 </template>
 
 <style scoped>
-.cover {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-}
-.author {
-	display: flex;
-	align-items: center;
-	gap: 0.5em;
-}
-.author img {
-	width: 84px;
-	height: 84px;
-	border-radius: 50%;
-}
+	.cover {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+	.author {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+	}
+	.author img {
+		width: 84px;
+		height: 84px;
+		border-radius: 50%;
+	}
 </style>

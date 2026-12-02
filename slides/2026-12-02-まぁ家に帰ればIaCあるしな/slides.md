@@ -6,10 +6,15 @@ event: Findy 学生エンジニア忘年会
 author: さざんか / sasanqua
 icon: https://pub.misorairo.net/ssqa/icon_real_circle.png
 pubDate: 2026-12-02
+qr: https://note.sasanqua.dev
+x: sasanqua-dev
+homepage: note.sasanqua.dev
 layout: cover
 ---
 
-# まぁ家に帰ればIaCあるしな（生ハム原木理論）
+# まぁ家に帰ればIaCあるしな
+
+## 生ハム原木理論
 
 ---
 layout: about

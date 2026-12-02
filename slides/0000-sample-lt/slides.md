@@ -6,10 +6,15 @@ event: サンプルLT大会
 author: さざんか / sasanqua
 icon: https://pub.misorairo.net/ssqa/icon_real_circle.png
 pubDate: 2026-12-02
+qr: https://note.sasanqua.dev
+x: sasanqua-dev
+homepage: note.sasanqua.dev
 layout: cover
 ---
 
 # サンプルLT
+
+## 副題はh2で書けます
 
 ---
 layout: about
