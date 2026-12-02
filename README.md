@@ -70,3 +70,21 @@ This theme is based off of the lovely [Bear Blog](https://github.com/HermanMarti
 - ビルド: `npm run slides`（`npm run build` の prebuild でも実行され、`public/slides/<slug>/` に出力）
 - テーマ: `slides/themes/sasanqua/`（枠線・表紙・自己紹介レイアウト・`CountUp` / `Confetti` コンポーネント）
 - headmatter に `title` / `pubDate` が必須。`event`（発表場所）、`author`、`icon` を書くと表紙・フッターに反映される
+
+### 要素を順番に表示する
+
+- 箇条書きを1行ずつ: `<v-clicks>` で囲む
+- 任意の要素を1つずつ: `<v-click>` で囲む（囲んだ順にクリックで表示。中身はMarkdownのまま書ける）
+- 動きを足す: `CountUp`（数え上げ）/ `Confetti`（紙吹雪）を `v-if="$clicks >= n"` と組み合わせる
+- 見た目の部品: `<div class="term">`（用語の強調）、`<div class="answer">`（結論）、`###`（Q付きの問いかけ）
+
+### 注意: スライド途中の frontmatter は使わない
+
+`---` のあとに `layout: xxx` と書く方法は、Markdownの整形ツール（保存時フォーマット等）が
+`## layout: xxx` という見出しに書き換えてしまうことがあるので避ける。
+自己紹介は `<ProfileCard />` だけを本文に置く（タイトルなし）（先頭の headmatter だけは frontmatter のままでよい）。
+
+### ツイートを埋め込む
+
+- カード表示: `<TweetCard name="…" handle="…" date="…" :likes="12" url="https://x.com/…">本文</TweetCard>`（外部通信なし。PDFでも崩れない）
+- 公式の埋め込み: `<TweetEmbed id="ツイートID" />`（Slidev 組み込みの `<Tweet>` を、スライドの高さに収まるよう自動で縮小する。X公式のスクリプトを読み込むので要ネットワーク）。縦長のツイートを素の `<Tweet>` で置くとフッターに被る

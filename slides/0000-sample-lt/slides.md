@@ -17,16 +17,8 @@ layout: cover
 ## 副題はh2で書けます
 
 ---
-layout: about
----
 
-## 自己紹介
-
-**さざんか / sasanqua**
-
-- Blog: note.sasanqua.dev
-- Portfolio: sasanqua.work
-- GitHub: sasanqua-dev
+<ProfileCard />
 
 ---
 
@@ -66,3 +58,18 @@ clicks: 1
 const hello = (name: string) => `Hello, ${name}`;
 hello('sasanqua');
 ```
+
+---
+
+## ツイートを埋め込む
+
+<TweetCard name="さざんか" handle="sasanqua-dev" date="2026-12-02" :likes="12" :reposts="3" url="https://x.com/sasanqua-dev">
+
+スライドにツイートのカードを置けます。
+本文は普通のMarkdownで書けます。
+
+</TweetCard>
+
+---
+
+![](https://pub.misorairo.net/ssqa/icon_real_circle.png)

@@ -13,8 +13,8 @@
 	background: var(--s-bg);
 	color: var(--s-text);
 	font-family: -apple-system, 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
-	font-size: 30px;
-	line-height: 1.7;
+	font-size: 34px;
+	line-height: 1.6;
 	/* 最下部のフッター（青線とその下の文字）を避けて下に余白を取る */
 	padding: 64px 92px 110px;
 	width: 100%;
@@ -67,4 +67,60 @@
 	font-size: 0.95em;
 	font-weight: 500;
 	color: var(--s-muted);
+}
+
+/* ── 部品 ─────────────────────────────────────────── */
+
+/* 用語・定義の強調: <div class="term"> … </div> */
+.slidev-layout .term {
+	margin: 0.4em 0 0.8em;
+	padding: 0.6em 1em;
+	text-align: center;
+	font-size: 1.15em;
+	background: #e6f1f8;
+	border-left: 8px solid var(--s-sky);
+	border-radius: 14px;
+}
+.slidev-layout .term p { margin: 0; }
+.slidev-layout .term strong { font-size: 1.25em; }
+
+/* 問いかけ: h3 の前に「Q」のバッジを付ける */
+.slidev-layout h3 { display: flex; align-items: center; gap: 0.5em; margin-top: 1em; }
+.slidev-layout h3::before {
+	content: 'Q';
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.6em;
+	height: 1.6em;
+	border-radius: 50%;
+	background: var(--s-sky);
+	color: #fff;
+	font-size: 0.85em;
+}
+
+/* 答え・結論: <div class="answer"> … </div> */
+.slidev-layout .answer {
+	margin-top: 0.4em;
+	padding: 0.7em 1.1em;
+	font-size: 1.1em;
+	font-weight: 700;
+	color: #fff;
+	background: var(--s-accent);
+	border-radius: 14px;
+}
+.slidev-layout .answer p { margin: 0; }
+
+/* 画像だけのスライド（本文が画像1枚だけ）は上下左右の中央に表示し、スライドに収まる大きさにする */
+.slidev-layout:has(> p:only-child > img:only-child) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.slidev-layout > p:only-child > img:only-child {
+	display: block;
+	max-width: 100%;
+	max-height: 540px; /* 720px - 上64px - 下110px（フッター分） */
+	object-fit: contain;
+	border-radius: 16px;
 }

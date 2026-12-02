@@ -1,11 +1,20 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useNav } from '@slidev/client'
-const { currentPage, total } = useNav()
+
+const { currentPage, total, currentLayout, currentSlideRoute } = useNav()
+
+// 表紙（cover）と、<ProfileCard /> を置いた自己紹介スライドでは右上のバッジを出さない
+const showBadge = computed(() => {
+	if (currentLayout.value === 'cover') return false
+	const content: string = currentSlideRoute.value?.meta?.slide?.content ?? ''
+	return !/<ProfileCard\b/.test(content)
+})
 </script>
 
 <!-- 全スライド共通: 右上にQRコードとXアカウント・URL / 最下部に青線、その下の左にイベント名・右に「現在ページ / 全ページ」 -->
 <template>
-	<div v-if="$slidev.configs.qr || $slidev.configs.x || $slidev.configs.homepage" class="badge">
+	<div v-if="showBadge && ($slidev.configs.qr || $slidev.configs.x || $slidev.configs.homepage)" class="badge">
 		<div class="links">
 			<div v-if="$slidev.configs.x" class="x">
 				<span class="label">X</span> @{{ $slidev.configs.x }}
@@ -25,16 +34,20 @@ const { currentPage, total } = useNav()
 <style scoped>
 .badge {
 	position: absolute;
-	top: 26px;
-	right: 56px;
+	top: 24px;
+	right: 48px;
 	display: flex;
 	align-items: center;
 	gap: 14px;
+	padding: 8px 10px 8px 16px;
+	background: #fff;
+	border: 3px solid var(--s-sky);
+	border-radius: 16px;
 	pointer-events: none;
 }
 .links {
 	text-align: right;
-	font-size: 0.7em;
+	font-size: 0.85em;
 	line-height: 1.5;
 	color: var(--s-muted);
 }
@@ -48,14 +61,7 @@ const { currentPage, total } = useNav()
 	color: #fff;
 	font-size: 0.85em;
 }
-.qr-card {
-	padding: 6px;
-	background: #fff;
-	border: 2px solid var(--s-sky);
-	border-radius: 14px;
-	line-height: 0;
-}
-.qr-card :deep(svg) { border-radius: 6px; }
+.qr-card { line-height: 0; }
 .footer-line {
 	position: absolute;
 	left: 48px;
@@ -70,7 +76,7 @@ const { currentPage, total } = useNav()
 	position: absolute;
 	bottom: 18px;
 	color: var(--s-muted);
-	font-size: 0.7em;
+	font-size: 0.85em;
 }
 .footer-event { left: 56px; }
 .footer-page { right: 56px; }
