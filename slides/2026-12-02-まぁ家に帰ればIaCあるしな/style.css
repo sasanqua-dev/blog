@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+
 /* このデッキ専用のスタイル（slides.md 内の <style> はそのスライドにしか効かないためここに置く）
  * 色はテーマの青（--s-accent / --s-accent-dark）を 1 色だけ使い、あとは文字色・グレー・白で組む。
  * 強調は枠線の色を青にするだけ（影・グロー・背景の色付けはしない）。 */
@@ -225,28 +227,6 @@
 	color: var(--s-accent-dark);
 }
 
-/* ── 実際に見てみよう: リポジトリ構成 ── */
-.slidev-layout .repo { margin-top: 10px; font-size: 0.8em; }
-.slidev-layout .repo-root {
-	margin-bottom: 10px;
-	font-family: 'Fira Code', ui-monospace, monospace;
-	font-weight: 700;
-}
-.slidev-layout .repo-row {
-	display: grid;
-	grid-template-columns: 340px 150px 1fr;
-	align-items: center;
-	gap: 16px;
-	margin: 10px 0;
-	padding: 10px 16px;
-	background: #fff;
-	border: 2px solid var(--s-line);
-	border-radius: 12px;
-}
-.slidev-layout .repo-path { font-family: 'Fira Code', ui-monospace, monospace; font-weight: 700; white-space: nowrap; }
-.slidev-layout .repo-count { white-space: nowrap; font-weight: 700; color: var(--s-accent-dark); }
-.slidev-layout .repo-desc { color: var(--s-muted); font-size: 0.85em; }
-
 /* ── 実際に見てみよう: 構成図（VM を並べ、ネットワークを 1 つずつつなぐ） ── */
 .slidev-layout .netmap {
 	display: grid;
@@ -287,7 +267,7 @@
 }
 .slidev-layout .nm-box { display: block; width: 30px; height: 30px; margin: 0 auto; color: var(--s-text); }
 /* 線の部品。on になると伸びる。今つないでいるネットワークだけ青、それ以外は文字色 */
-.slidev-layout .nm-cell { position: relative; height: 44px; color: var(--s-text); }
+.slidev-layout .nm-cell { position: relative; height: 56px; color: var(--s-text); }
 .slidev-layout .nm-cell.now { color: var(--s-accent); }
 .slidev-layout .nm-cfstub { height: 20px; }
 .slidev-layout .nm-cell .bus {
@@ -359,3 +339,62 @@
 	font-size: 0.55em;
 }
 .slidev-layout .cd-arrow { align-self: center; font-size: 1.2em; color: var(--s-muted); }
+
+/* 使用サービス一覧（ロゴ付き箇条書き） */
+.slidev-layout .service-list {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px 40px;
+	font-size: 1.15em;
+	margin: 1.2em 0;
+}
+.slidev-layout .service-list li {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0;
+}
+/* ロゴが無くても名前の位置がそろうよう、アイコン枠の幅を固定する */
+.slidev-layout .service-list .icon {
+	flex: none;
+	width: 1.8em;
+	height: 1.6em;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.slidev-layout .service-list .icon img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+/* 余談ページ: アプリアイコンとアプリ名（紹介文は下に箇条書きで足す） */
+.slidev-layout .app-hero {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0.6em 0 1em;
+}
+.slidev-layout .app-hero img {
+	width: 2.2em;
+	height: 2.2em;
+	object-fit: contain;
+	flex: none;
+}
+.slidev-layout .app-name {
+	font-size: 1.6em;
+	font-weight: 700;
+}
+
+/* このデッキの本文フォントを Noto Sans JP に統一（テーマ側の指定より後に読まれるよう二重指定） */
+html body .slidev-layout {
+	font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* 強調（段落が <strong> だけの行）の前後にも余白を入れる */
+.slidev-layout p:has(> strong:only-child) {
+	margin: 1em 0;
+}

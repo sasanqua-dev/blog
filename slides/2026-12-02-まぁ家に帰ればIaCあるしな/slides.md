@@ -255,68 +255,31 @@ resource "aws_instance" "web" {
 </div>
 
 ---
-
-## 実際に見てみよう
-
----
-clicks: 4
----
-
-## misorairo-infra の中身
-
-<!-- 以降のスライドは frontmatter の clicks で段階数を決め、$clicks だけで出し分ける -->
-<div class="repo">
-  <div class="repo-root">misorairo-infra/</div>
-  <div class="repo-row fade" :class="{ off: !($clicks >= 1), hl: $clicks === 1 }">
-    <span class="repo-path">├─ docs/adr/</span>
-    <span class="repo-count">18 本</span>
-    <span class="repo-desc">設計判断（ADR）。変更はまず ADR を PR で出す</span>
-  </div>
-  <div class="repo-row fade" :class="{ off: !($clicks >= 2), hl: $clicks === 2 }">
-    <span class="repo-path">├─ terraform/</span>
-    <span class="repo-count">9 スタック</span>
-    <span class="repo-desc">Proxmox の VM / LXC、SDN ネットワーク、Cloudflare</span>
-  </div>
-  <div class="repo-row fade" :class="{ off: !($clicks >= 3), hl: $clicks === 3 }">
-    <span class="repo-path">├─ ansible/</span>
-    <span class="repo-count">12 ロール</span>
-    <span class="repo-desc">VM の中身（Authentik、Vault、Garage、Runner など）</span>
-  </div>
-  <div class="repo-row fade" :class="{ off: !($clicks >= 4), hl: $clicks === 4 }">
-    <span class="repo-path">└─ .github/workflows/</span>
-    <span class="repo-count">5 本</span>
-    <span class="repo-desc">PR で plan / lint、main へのマージで自動 apply</span>
-  </div>
-</div>
-
----
-clicks: 8
+clicks: 6
 ---
 
 ## 何を構成しているのか
 
+<!-- このスライド以降は frontmatter の clicks で段階数を決め、$clicks だけで出し分ける -->
 <script setup>
 // VM / LXC（箱だけ。中身も名前も出さず、アイコンで表す）と、それぞれがつながるネットワーク
-// 出典: misorairo-infra の terraform/*（LAN は vmbr0、msauth / msmgmt / mstunnel は network スタックの SDN、
-//   shmgmt は Runner の 3 枚目の NIC。ブリッジ自体はこのリポジトリの外で作られている）
+// 描いているのは network スタックの SDN（msmgmt / msauth / mstunnel）だけ。LAN（vmbr0）と shmgmt は載せない
+// 発表用の構成として、全台を msmgmt に、外部用の mstunnel は 4 台だけにつなぐ（Terraform の現状とは一部違う）
 const vms = [
-  { name: 'Runner', n: '×9', nets: ['lan', 'mgmt', 'sh'] },
-  { name: 'auth', nets: ['lan', 'auth', 'tunnel'] },
-  { name: 'auth-db', nets: ['lan', 'auth'] },
-  { name: 'Vault', nets: ['lan', 'tunnel'] },
-  { name: 'cloudflared', n: '×2', nets: ['lan', 'tunnel'], tunnel: true },
-  { name: 'Garage', n: '×3', nets: ['lan'] },
-  { name: 'Vaultwarden', nets: ['lan', 'tunnel'] },
-  { name: 'EVE-NG', nets: ['lan'] },
+  { name: 'Runner', n: '×9', nets: ['mgmt'] },
+  { name: 'auth', nets: ['mgmt', 'auth', 'tunnel'] },
+  { name: 'auth-db', nets: ['mgmt', 'auth'] },
+  { name: 'Vault', nets: ['mgmt', 'tunnel'] },
+  { name: 'cloudflared', n: '×2', nets: ['mgmt', 'tunnel'], tunnel: true },
+  { name: 'Garage', n: '×3', nets: ['mgmt'] },
+  { name: 'Vaultwarden', nets: ['mgmt', 'tunnel'] },
+  { name: 'EVE-NG', nets: ['mgmt'] },
 ]
 // step = そのネットワークがつながるクリック番号（上から順に 1 つずつ）
 const nets = [
-  { id: 'lan', label: 'LAN', sub: '家のネットワーク', step: 2 },
-  { id: 'auth', label: 'msauth', sub: 'VXLAN・内部専用', step: 3 },
-  { id: 'mgmt', label: 'msmgmt', sub: 'EVPN・管理用', step: 4 },
-  // 外部用。つなぐ VM を絞っている（Terraform の現状では未接続。発表では想定の構成として描く）
-  { id: 'tunnel', label: 'mstunnel', sub: '外部用・VM を限定', step: 5 },
-  { id: 'sh', label: 'shmgmt', sub: 'shiron の管理用', step: 6 },
+  { id: 'mgmt', label: 'msmgmt', sub: '管理NW', step: 2 },
+  { id: 'auth', label: 'msauth', sub: '認証基盤NW', step: 3 },
+  { id: 'tunnel', label: 'mstunnel', sub: '公開NW', step: 4 },
 ]
 // VM から下へ伸びる線を、行ごとに「上半分」「下半分」に分けて、つながる順に伸ばす
 function seg(vm, r) {
@@ -327,11 +290,11 @@ function seg(vm, r) {
 </script>
 
 <div class="netmap">
-  <div class="nm-label fade" :class="{ off: !($clicks >= 7) }">外から</div>
-  <div class="nm-cf fade" :class="{ off: !($clicks >= 7), hl: $clicks === 7 }">インターネット → Cloudflare（Tunnel / Access）→ cloudflared だけが入口</div>
+  <div class="nm-label fade" :class="{ off: !($clicks >= 5) }">外から</div>
+  <div class="nm-cf fade" :class="{ off: !($clicks >= 5), hl: $clicks === 5 }">インターネット → Cloudflare（Tunnel / Access）→ cloudflared だけが入口</div>
   <div></div>
   <div v-for="(vm, i) in vms" :key="'cf' + i" class="nm-cell nm-cfstub">
-    <div v-if="vm.tunnel" class="seg full cf" :class="{ on: $clicks >= 7 }"></div>
+    <div v-if="vm.tunnel" class="seg full cf" :class="{ on: $clicks >= 5 }"></div>
   </div>
   <div class="nm-label">VM / LXC</div>
   <div v-for="(vm, i) in vms" :key="'vm' + i" class="nm-vm fade" :class="{ off: !($clicks >= 1), hl: $clicks === 1 }" :style="{ transitionDelay: ($clicks === 1 ? i * 60 : 0) + 'ms' }">
@@ -350,10 +313,10 @@ function seg(vm, r) {
   <div class="nm-pve fade" :class="{ off: !($clicks >= 1) }">altair・deneb・vega の 3 ノード（HA）＋ Synology NFS</div>
 </div>
 
-<div class="arch-cap fade" :class="{ off: !($clicks >= 8) }">VM・SDN ネットワーク・Cloudflare は全部 Terraform</div>
+<div class="arch-cap fade" :class="{ off: !($clicks >= 6) }">VM もネットワークも Cloudflare も、全部 Terraform</div>
 
 ---
-clicks: 6
+clicks: 5
 ---
 
 ## 変更はどう反映される？
@@ -385,8 +348,123 @@ clicks: 6
   </div>
 </div>
 
-<div class="answer fade" :class="{ off: !($clicks >= 6) }">
+---
 
-手元の端末に頼らず、PR のマージだけで適用まで
+## 実際のCI/CD
 
-</div>
+<img src="./assets/misorairo-net-cicd.png" class="h-120 rounded-2xl shadow" />
+
+---
+
+## 結局何が嬉しいの？
+
+- アプリの構成を変えてもサーバーを触る必要がない
+    - CI/CD側に変更をかけるだけでいい
+    - スマホだけで作業ができる
+
+- 無駄なリソースがない
+    - 自宅のインフラは有限
+    - 使ってないリソースは解放したい
+
+---
+
+## IaCの応用
+
+<v-click>
+
+- ProxmoxだけじゃないTerraform
+    - CloudflareやGithubについても管理できる
+
+</v-click>
+<v-click>
+
+- DNSの管理をTerraformでできる
+    - 使わなくなったサブドメインをきちんとリリースできる
+
+</v-click>
+
+---
+
+## このインフラで何を動かしているのか
+
+<ul class="service-list">
+  <li><span class="icon"><img src="./assets/logos/vault.svg" alt="" /></span><span>Vault</span></li>
+  <li><span class="icon"><img src="./assets/logos/vaultwarden.svg" alt="" /></span><span>VaultWarden</span></li>
+  <li><span class="icon"><img src="./assets/logos/authentik.svg" alt="" /></span><span>Authentik</span></li>
+  <li><span class="icon"><img src="./assets/logos/grafana.svg" alt="" /></span><span>Grafana</span></li>
+  <li><span class="icon"><img src="./assets/logos/garage.svg" alt="" /></span><span>Garage</span></li>
+  <li><span class="icon"><img src="./assets/logos/shiron.png" alt="" /></span><span>shiron</span></li>
+  <li><span class="icon"><img src="./assets/logos/tabibiyori.png" alt="" /></span><span>旅びより</span></li>
+</ul>
+
+---
+
+## 余談： 認証基盤
+
+<div class="app-hero"><img src="./assets/logos/authentik.svg" alt="" /><span class="app-name">Authentik</span></div>
+
+- OIDCでのログイン基盤としての活用
+    - Cloudflare Accessでのアクセス制御も
+    - ネットワーク機器のログインも含めて管理できる
+
+---
+
+## 余談： パスワードマネージャー
+
+<div class="app-hero"><img src="./assets/logos/vaultwarden.svg" alt="" /><span class="app-name">VaultWarden</span></div>
+
+- bitwardenのセルフホスト型
+- 複数Googleアカウントを持っている人におすすめ
+    - 認証情報を共通で持てる
+
+---
+
+## 余談： shiron
+
+<div class="app-hero"><img src="./assets/logos/shiron.png" alt="" /><span class="app-name">shiron</span></div>
+
+- 家の中の雑務を全部やってくれているbot
+    - 大学のLMSにアクセスしTodoリストに自動連携したりとか
+        - 二段階認証は\*\*\*\*で突破
+    - IoT周りの管理とか
+
+---
+
+## 余談： 旅びより
+
+<div class="app-hero"><img src="./assets/logos/tabibiyori.png" alt="" /><span class="app-name">旅びより</span></div>
+
+- 「行きたい」から当日までサポートするアプリ
+    - PWAを極限まで活用してます
+- ついでに展示してるよ！
+    - 技術的なことやCI/CDなどぜひ
+
+---
+
+## まぁ家帰ったらIaCあるしな
+
+<img src="./assets/tweet_namahamugenboku.png" class="h-120 rounded-2xl shadow" />
+
+---
+
+## さいごに
+
+<v-click>
+
+- もう2026年も終わるよ！！
+    - いらないリソース残ってませんか？
+    - 使ってないリソース残ってませんか？
+
+</v-click>
+
+<v-click>
+
+**この機会にIaC化してリソースの大掃除をしよう！！**
+
+</v-click>
+
+<v-click>
+
+p.s. IaCはもちろんデプロイされている旅びよりも展示しているのでぜひきてね！
+
+</v-click>
