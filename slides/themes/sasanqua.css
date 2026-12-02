@@ -14,7 +14,6 @@ section {
 	font-size: 30px;
 	line-height: 1.7;
 	padding: 72px 92px;
-	box-shadow: inset 0 0 0 14px var(--sky);
 }
 
 h1, h2, h3 { color: #1e1e1e; font-weight: 700; line-height: 1.3; margin: 0 0 0.6em; }
@@ -31,7 +30,7 @@ code { background: #f1f4f7; color: var(--accent-dark); border-radius: 4px; paddi
 pre { background: #f1f4f7; border-radius: 8px; padding: 0.8em 1em; font-size: 0.75em; line-height: 1.5; }
 pre code { background: transparent; padding: 0; }
 
-/* 太い外枠の内側に、少し離して細い枠線を重ねる */
+/* 白地の外周から少し離して、角丸の細い空色の枠線で囲む */
 section::before {
 	content: '';
 	display: block;
@@ -40,7 +39,8 @@ section::before {
 	left: 32px;
 	right: 32px;
 	bottom: 32px;
-	border: 2px solid var(--sky);
+	border: 3px solid var(--sky);
+	border-radius: 20px;
 	pointer-events: none;
 }
 
