@@ -6,9 +6,9 @@ event: Findy 学生エンジニア忘年会
 author: さざんか / sasanqua
 icon: https://pub.misorairo.net/ssqa/icon_real_circle.png
 pubDate: 2026-12-02
-qr: https://note.sasanqua.dev
+qr: https://sasanqua.dev
 x: sasanqua-dev
-homepage: note.sasanqua.dev
+homepage: sasanqua.dev
 layout: cover
 ---
 

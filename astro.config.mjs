@@ -10,7 +10,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://note.sasanqua.dev',
+	site: 'https://sasanqua.dev',
 	output: 'static',
 	adapter: cloudflare(),
 	integrations: [mdx(), sitemap()],

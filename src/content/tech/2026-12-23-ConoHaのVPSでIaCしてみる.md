@@ -8,8 +8,8 @@ pubDate: '2026-12-23'
 今年もクリスマスの時期がやってきましたね。クリスマスといえばアドベントカレンダー、アドベントカレンダーといえばConoHaの生活もなんともう３年目になりました。
 
 ref:
-2024年アドベントカレンダー記事：[Conoha × Cloudflareでお手軽デプロイ](https://note.sasanqua.dev/article/tech/2024-12-24-conoha-cloudflare%E3%81%A7%E3%81%8A%E6%89%8B%E8%BB%BD%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4/)
-2025年アドベントカレンダー記事：[組織の中でアプリを作るための技術選定](https://note.sasanqua.dev/article/tech/2025-12-25-%E7%B5%84%E7%B9%94%E3%81%AE%E4%B8%AD%E3%81%A7%E3%82%A2%E3%83%97%E3%83%AA%E3%82%92%E4%BD%9C%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AE%E6%8A%80%E8%A1%93%E9%81%B8%E5%AE%9A/)
+2024年アドベントカレンダー記事：[Conoha × Cloudflareでお手軽デプロイ](https://sasanqua.dev/article/tech/2024-12-24-conoha-cloudflare%E3%81%A7%E3%81%8A%E6%89%8B%E8%BB%BD%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4/)
+2025年アドベントカレンダー記事：[組織の中でアプリを作るための技術選定](https://sasanqua.dev/article/tech/2025-12-25-%E7%B5%84%E7%B9%94%E3%81%AE%E4%B8%AD%E3%81%A7%E3%82%A2%E3%83%97%E3%83%AA%E3%82%92%E4%BD%9C%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AE%E6%8A%80%E8%A1%93%E9%81%B8%E5%AE%9A/)
 
 2年連続Zennで書いてきましたが、なんと今年から個人ブログになりました。いぇい。
 
