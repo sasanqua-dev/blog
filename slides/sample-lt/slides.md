@@ -1,27 +1,21 @@
 ---
-marp: true
-theme: sasanqua
-paginate: true
-footer: サンプルLT大会
+theme: ../themes/sasanqua
 title: サンプルLT
 description: スライド公開の動作確認用サンプルです。
 event: サンプルLT大会
+author: さざんか / sasanqua
+icon: https://pub.misorairo.net/ssqa/icon_real_circle.png
 pubDate: 2026-12-02
+layout: cover
 ---
-
-<!-- _class: lead -->
 
 # サンプルLT
 
-![](https://pub.misorairo.net/ssqa/icon_real_circle.png) さざんか / sasanqua
-
+---
+layout: about
 ---
 
-<!-- _class: profile -->
-
 ## 自己紹介
-
-![w:240](https://pub.misorairo.net/ssqa/icon_real_circle.png)
 
 **さざんか / sasanqua**
 
@@ -31,16 +25,39 @@ pubDate: 2026-12-02
 
 ---
 
-## Marpで書くスライド
+## Slidevで書くスライド
+
+<v-clicks>
 
 - Markdownだけで書ける
 - `---` でページ区切り
-- ビルド時にHTMLへ変換
+- クリックで1行ずつ表示できる
+
+</v-clicks>
+
+---
+clicks: 1
+---
+
+## 動きをつける
+
+<div v-motion :initial="{ x: -80, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">
+フォロワー数
+</div>
+
+<div v-if="$clicks >= 1" class="text-6xl font-bold mt-8">
+<CountUp :to="2080" /> <span class="text-3xl">達成!!</span>
+</div>
+
+<Confetti v-if="$clicks >= 1" />
+
+<!-- クリックでカウントアップと紙吹雪 -->
 
 ---
 
 ## コードも載せられる
 
-```ts
+```ts {1|2|all}
 const hello = (name: string) => `Hello, ${name}`;
+hello('sasanqua');
 ```

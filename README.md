@@ -61,3 +61,12 @@ Check out [our documentation](https://docs.astro.build) or jump into our [Discor
 ## Credit
 
 This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+
+## スライド（Slidev）
+
+登壇スライドは `slides/<slug>/slides.md` に [Slidev](https://sli.dev/) で書く。
+
+- ライブプレビュー: `npm run slides:dev -- <slug>`（slug 省略時は最後のデッキ。`PORT` でポート変更）
+- ビルド: `npm run slides`（`npm run build` の prebuild でも実行され、`public/slides/<slug>/` に出力）
+- テーマ: `slides/themes/sasanqua/`（枠線・表紙・自己紹介レイアウト・`CountUp` / `Confetti` コンポーネント）
+- headmatter に `title` / `pubDate` が必須。`event`（発表場所）、`author`、`icon` を書くと表紙・フッターに反映される
