@@ -117,7 +117,7 @@
 }
 .slidev-layout .repo-row {
 	display: grid;
-	grid-template-columns: 300px 140px 1fr;
+	grid-template-columns: 340px 150px 1fr;
 	align-items: center;
 	gap: 16px;
 	margin: 10px 0;
@@ -126,9 +126,10 @@
 	border: 2px solid var(--s-line);
 	border-radius: 14px;
 }
-.slidev-layout .repo-path { font-family: 'Fira Code', ui-monospace, monospace; font-weight: 700; }
+.slidev-layout .repo-path { font-family: 'Fira Code', ui-monospace, monospace; font-weight: 700; white-space: nowrap; }
 .slidev-layout .repo-count {
 	justify-self: start;
+	white-space: nowrap;
 	padding: 0 0.6em;
 	border-radius: 999px;
 	background: var(--s-accent);
@@ -138,108 +139,120 @@
 }
 .slidev-layout .repo-desc { color: var(--s-muted); font-size: 0.85em; }
 
-/* ── 実際に見てみよう: 構成図（下から積み上げる） ── */
-.slidev-layout .arch {
+/* ── 実際に見てみよう: 構成図（VM を並べ、ネットワークを 1 つずつつなぐ） ── */
+.slidev-layout .netmap {
+	display: grid;
+	grid-template-columns: 170px repeat(8, 1fr);
+	column-gap: 0;
+	row-gap: 0;
+	align-items: stretch;
+	font-size: 19px;
+	line-height: 1.3;
+	--c-lan: #2a9bd8;
+	--c-auth: #8b5cf6;
+	--c-mgmt: #f08c2e;
+	--c-cf: #f6a038;
+}
+.slidev-layout .nm-label {
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
-	font-size: 0.5em;
-}
-.slidev-layout .arch-cf,
-.slidev-layout .arch-net,
-.slidev-layout .arch-pve {
-	padding: 8px 14px 10px;
-	background: #fff;
-	border: 2px solid var(--s-line);
-	border-radius: 14px;
-}
-.slidev-layout .arch-cf {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	font-weight: 600;
-}
-.slidev-layout .arch-cf .tag { margin-left: auto; }
-.slidev-layout .arch-arrow { color: var(--s-accent); font-weight: 700; }
-.slidev-layout .arch-cf-box {
-	padding: 2px 12px;
-	border-radius: 10px;
-	background: #fff4e5;
-	border: 2px solid #f6a038;
-}
-.slidev-layout .arch-cf-box small { color: var(--s-muted); font-weight: 400; }
-.slidev-layout .arch-net { background: #f3f9fd; border-style: dashed; }
-.slidev-layout .arch-label {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	margin-bottom: 6px;
+	justify-content: center;
+	padding-right: 10px;
 	font-weight: 700;
 	color: var(--s-accent-dark);
 }
-.slidev-layout .tag {
-	padding: 0 0.6em;
-	border-radius: 0.5em;
-	font-size: 0.8em;
+.slidev-layout .nm-label small { font-weight: 400; color: var(--s-muted); font-size: 0.8em; }
+.slidev-layout .nm-label.lan { color: var(--c-lan); }
+.slidev-layout .nm-label.auth { color: var(--c-auth); }
+.slidev-layout .nm-label.mgmt { color: var(--c-mgmt); }
+.slidev-layout .nm-label.hl { box-shadow: none; text-decoration: underline 3px; text-underline-offset: 4px; }
+.slidev-layout .nm-cf {
+	grid-column: 2 / -1;
+	padding: 6px 14px;
+	text-align: center;
 	font-weight: 700;
-}
-.slidev-layout .tag.tf { background: #ede7fb; color: #6b46c1; }
-.slidev-layout .svc-grid {
-	display: grid;
-	grid-template-columns: repeat(5, 1fr);
-	gap: 8px;
-	padding: 4px;
-	border: 2px solid transparent;
+	background: #fff4e5;
+	border: 2px solid var(--c-cf);
 	border-radius: 12px;
 }
-.slidev-layout .svc {
-	position: relative;
-	padding: 6px 10px 8px;
+.slidev-layout .nm-vm {
+	margin: 0 4px;
+	padding: 8px 4px;
+	text-align: center;
 	background: #fff;
 	border: 2px solid var(--s-sky);
-	border-radius: 10px;
-	line-height: 1.5;
-	transition: border-color 0.4s, background 0.4s;
-}
-.slidev-layout .svc-h { font-weight: 700; color: var(--s-accent-dark); }
-/* 最後のクリックで、各サービスに「中身は Ansible」の印が付く */
-.slidev-layout .svc::after {
-	content: '⚙️ Ansible';
-	position: absolute;
-	top: -10px;
-	right: 6px;
-	padding: 0 0.5em;
-	border-radius: 0.5em;
-	background: #e03c31;
-	color: #fff;
-	font-size: 0.75em;
+	border-radius: 12px;
 	font-weight: 700;
-	opacity: 0;
-	transform: scale(0.6);
-	transition: opacity 0.4s, transform 0.4s;
+	white-space: nowrap;
 }
-.slidev-layout .svc-grid.ans .svc { border-color: #e03c31; background: #fff7f6; }
-.slidev-layout .svc-grid.ans .svc::after { opacity: 1; transform: none; }
-.slidev-layout .arch-pve { background: #f7f5ff; }
-.slidev-layout .pve-nodes {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr) 1.6fr;
-	gap: 8px;
-}
-.slidev-layout .pve-node,
-.slidev-layout .pve-nas {
-	padding: 6px 10px;
+.slidev-layout .nm-vm small { color: var(--s-muted); }
+.slidev-layout .nm-icon { display: block; font-size: 1.5em; }
+.slidev-layout .nm-pve {
+	grid-column: 2 / -1;
+	margin-top: 4px;
+	padding: 8px 14px;
 	text-align: center;
-	background: #fff;
+	font-weight: 700;
+	background: #f7f5ff;
 	border: 2px solid #b9a8ef;
-	border-radius: 10px;
-	font-weight: 600;
+	border-radius: 12px;
 }
-.slidev-layout .pve-node::before { content: '🖥️ '; }
-.slidev-layout .pve-nas { border-style: dashed; }
+/* 線の部品。on になると伸びる */
+.slidev-layout .nm-cell { position: relative; height: 56px; }
+.slidev-layout .nm-cfstub { height: 24px; }
+.slidev-layout .nm-cell .bus {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	height: 4px;
+	margin-top: -2px;
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.25s linear;
+}
+/* 左から右へ、セルごとに順番に伸ばして 1 本の線に見せる */
+.slidev-layout .nm-cell .bus.on { transform: scaleX(1); transition-delay: calc(var(--i) * 0.08s); }
+.slidev-layout .nm-cell .seg {
+	position: absolute;
+	left: 50%;
+	width: 4px;
+	margin-left: -2px;
+	transform: scaleY(0);
+	transform-origin: top;
+	transition: transform 0.25s;
+}
+.slidev-layout .nm-cell .seg.top { top: 0; height: 50%; }
+.slidev-layout .nm-cell .seg.bot { top: 50%; height: 50%; }
+.slidev-layout .nm-cell .seg.full { top: 0; height: 100%; transform-origin: bottom; }
+/* 横線が引き終わってから、各 VM へ縦線を順に下ろす */
+.slidev-layout .nm-cell .seg.on { transform: scaleY(1); transition-delay: calc(0.7s + var(--i, 0) * 0.08s); }
+.slidev-layout .nm-cell .seg.cf.on { transition-delay: 0.3s; }
+.slidev-layout .nm-cell .dot {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 14px;
+	height: 14px;
+	margin: -7px 0 0 -7px;
+	border-radius: 50%;
+	background: #fff;
+	border: 3px solid currentColor;
+	transform: scale(0);
+	transition: transform 0.25s;
+}
+.slidev-layout .nm-cell .dot.on { transform: scale(1); transition-delay: calc(0.95s + var(--i) * 0.08s); }
+.slidev-layout .nm-cell.lan { color: var(--c-lan); }
+.slidev-layout .nm-cell.auth { color: var(--c-auth); }
+.slidev-layout .nm-cell.mgmt { color: var(--c-mgmt); }
+.slidev-layout .nm-cell .bus { background: currentColor; }
+/* 縦線は、VM から下りてくる線なので一色（中立の色）にする */
+.slidev-layout .nm-cell .seg { background: #9aa8b4; }
+.slidev-layout .nm-cell .seg.cf { background: var(--c-cf); }
 .slidev-layout .arch-cap {
+	margin-top: 14px;
 	text-align: center;
-	font-size: 1.4em;
+	font-size: 0.75em;
 	font-weight: 700;
 	color: var(--s-accent-dark);
 }

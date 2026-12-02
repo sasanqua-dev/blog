@@ -290,41 +290,63 @@ clicks: 4
 </div>
 
 ---
-clicks: 5
+clicks: 6
 ---
 
 ## 何を構成しているのか
 
-<div class="arch">
-  <div class="arch-cf fade" :class="{ off: !($clicks >= 4), hl: $clicks === 4 }">
-    <span>🌐 インターネット</span>
-    <span class="arch-arrow">→</span>
-    <span class="arch-cf-box">☁️ Cloudflare <small>Tunnel / Access</small></span>
-    <span class="arch-arrow">→</span>
-    <span>🚇 cloudflared だけが入口</span>
-    <span class="tag tf">Terraform</span>
+<script setup>
+// VM / LXC（箱だけ。中身は出さない）と、それぞれがつながるネットワーク
+// 出典: misorairo-infra の terraform/*（LAN は vmbr0、msauth / msmgmt は network スタックの SDN）
+const vms = [
+  { name: 'Runner', n: '×9', icon: '🏃', nets: ['lan', 'mgmt'] },
+  { name: 'auth', icon: '🔐', nets: ['lan', 'auth'] },
+  { name: 'auth-db', icon: '🐘', nets: ['lan', 'auth'] },
+  { name: 'Vault', icon: '🗝️', nets: ['lan'] },
+  { name: 'cloudflared', n: '×2', icon: '🚇', nets: ['lan'], tunnel: true },
+  { name: 'Garage', n: '×3', icon: '🪣', nets: ['lan'] },
+  { name: 'Vaultwarden', icon: '🔑', nets: ['lan'] },
+  { name: 'EVE-NG', icon: '🧪', nets: ['lan'] },
+]
+// step = そのネットワークがつながるクリック番号（上から順に 1 つずつ）
+const nets = [
+  { id: 'lan', label: 'LAN', sub: '家のネットワーク', step: 2 },
+  { id: 'auth', label: 'msauth', sub: 'VXLAN・内部専用', step: 3 },
+  { id: 'mgmt', label: 'msmgmt', sub: 'EVPN・管理用', step: 4 },
+]
+// VM から下へ伸びる線を、行ごとに「上半分」「下半分」に分けて、つながる順に伸ばす
+function seg(vm, r) {
+  const steps = nets.map((n) => (vm.nets.includes(n.id) ? n.step : null))
+  const firstFrom = (i) => steps.slice(i).find((s) => s !== null) ?? null
+  return { top: firstFrom(r), bot: firstFrom(r + 1), dot: steps[r] }
+}
+</script>
+
+<div class="netmap">
+  <div class="nm-label fade" :class="{ off: !($clicks >= 5) }">外から</div>
+  <div class="nm-cf fade" :class="{ off: !($clicks >= 5), hl: $clicks === 5 }">🌐 インターネット → ☁️ Cloudflare（Tunnel / Access）→ cloudflared だけが入口</div>
+  <div></div>
+  <div v-for="(vm, i) in vms" :key="'cf' + i" class="nm-cell nm-cfstub">
+    <div v-if="vm.tunnel" class="seg full cf" :class="{ on: $clicks >= 5 }"></div>
   </div>
-  <div class="arch-net fade" :class="{ off: !($clicks >= 2), hl: $clicks === 2 }">
-    <div class="arch-label">🔀 SDN ネットワーク（VXLAN / EVPN）<span class="tag tf">Terraform</span></div>
-    <div class="svc-grid fade" :class="{ off: !($clicks >= 3), hl: $clicks === 3, ans: $clicks >= 5 }">
-      <div class="svc"><div class="svc-h">CI</div><div>🏃 Runner ×9</div></div>
-      <div class="svc"><div class="svc-h">認証・秘密</div><div>🔐 Authentik</div><div>🐘 PostgreSQL</div><div>🗝️ Vault</div></div>
-      <div class="svc"><div class="svc-h">ストレージ</div><div>🪣 Garage ×3</div><div>🖥️ Garage Web UI</div></div>
-      <div class="svc"><div class="svc-h">アプリ</div><div>🔑 Vaultwarden</div><div>🧪 EVE-NG</div></div>
-      <div class="svc"><div class="svc-h">公開</div><div>🚇 cloudflared ×2</div></div>
+  <div class="nm-label">VM / LXC</div>
+  <div v-for="(vm, i) in vms" :key="'vm' + i" class="nm-vm fade" :class="{ off: !($clicks >= 1), hl: $clicks === 1 }" :style="{ transitionDelay: ($clicks === 1 ? i * 60 : 0) + 'ms' }">
+    <span class="nm-icon">{{ vm.icon }}</span>{{ vm.name }}<small v-if="vm.n"> {{ vm.n }}</small>
+  </div>
+  <template v-for="(net, r) in nets" :key="net.id">
+    <div class="nm-label fade" :class="[net.id, { off: !($clicks >= net.step), hl: $clicks === net.step }]">{{ net.label }}<small>{{ net.sub }}</small></div>
+    <div v-for="(vm, i) in vms" :key="net.id + i" class="nm-cell" :class="net.id" :style="{ '--i': i }">
+      <div class="bus" :class="{ on: $clicks >= net.step }"></div>
+      <div v-if="seg(vm, r).top" class="seg top" :class="{ on: $clicks >= seg(vm, r).top }"></div>
+      <div v-if="seg(vm, r).bot" class="seg bot" :class="{ on: $clicks >= seg(vm, r).bot }"></div>
+      <div v-if="seg(vm, r).dot" class="dot" :class="{ on: $clicks >= seg(vm, r).dot }"></div>
     </div>
-  </div>
-  <div class="arch-pve fade" :class="{ off: !($clicks >= 1), hl: $clicks === 1 }">
-    <div class="arch-label">🧱 Proxmox クラスタ（HA）<span class="tag tf">Terraform</span></div>
-    <div class="pve-nodes">
-      <div class="pve-node">altair</div>
-      <div class="pve-node">deneb</div>
-      <div class="pve-node">vega</div>
-      <div class="pve-nas">🗄️ Synology NFS（共有ストレージ）</div>
-    </div>
-  </div>
-  <div class="arch-cap fade" :class="{ off: !($clicks >= 5) }">箱（VM / LXC・ネットワーク）は Terraform、中身は Ansible</div>
+  </template>
+  <div class="nm-label">Proxmox</div>
+  <div class="nm-pve fade" :class="{ off: !($clicks >= 1) }">🖥️ altair・deneb・vega の 3 ノード（HA）＋ 🗄️ Synology NFS</div>
 </div>
+
+<div class="arch-cap fade" :class="{ off: !($clicks >= 6) }">VM もネットワークも Cloudflare も、全部 Terraform</div>
 
 ---
 clicks: 6
