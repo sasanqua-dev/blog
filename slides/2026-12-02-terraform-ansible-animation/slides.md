@@ -72,25 +72,21 @@ resource "aws_instance" "web" {
 
 <div class="flow">
   <div class="box" v-click>
-    <div class="icon">📄</div>
     <div class="label">main.tf</div>
     <div class="sub">あるべき姿を書く</div>
   </div>
   <div class="arrow" v-click>→</div>
   <div class="box" v-click>
-    <div class="icon">🔍</div>
     <div class="label">terraform plan</div>
     <div class="sub">差分を計算</div>
   </div>
   <div class="arrow" v-click>→</div>
   <div class="box" v-click>
-    <div class="icon">🚀</div>
     <div class="label">terraform apply</div>
     <div class="sub">API を叩く</div>
   </div>
   <div class="arrow" v-click>→</div>
   <div class="box accent" v-click>
-    <div class="icon">☁️</div>
     <div class="label">AWS</div>
     <div class="sub">EC2 web-01 が生える</div>
   </div>
@@ -139,7 +135,6 @@ resource "aws_instance" "web" {
 
 <div class="ansible">
   <div class="node control" v-click>
-    <div class="icon">💻</div>
     <div class="label">Control Node</div>
     <div class="sub">手元の PC</div>
   </div>
@@ -150,11 +145,10 @@ resource "aws_instance" "web" {
   </div>
 
   <div class="node host" v-click>
-    <div class="icon">🖥️</div>
     <div class="label">web-01</div>
     <div class="tasks">
-      <div class="task" v-click>apt: nginx をインストール ✅</div>
-      <div class="task" v-click>service: nginx を起動 ✅</div>
+      <div class="task" v-click>apt: nginx をインストール</div>
+      <div class="task" v-click>service: nginx を起動</div>
     </div>
   </div>
 </div>

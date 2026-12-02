@@ -131,54 +131,18 @@ resource "aws_instance" "web" {
 
 </div>
 <div class="pair-res" :class="{ done: $clicks >= 4 }">
-  <div class="cloud-label">☁️ AWS <span class="done-badge">apply 完了 ✅</span></div>
+  <div class="cloud-label">AWS <span class="done-badge">apply 完了</span></div>
   <div class="rbox vpc" :class="{ on: $clicks >= 1, active: $clicks === 1 }">
     <div class="rname">VPC <code>main</code><span class="cidr">10.0.0.0/16</span></div>
     <div class="rbox subnet" :class="{ on: $clicks >= 2, active: $clicks === 2 }">
       <div class="rname">Subnet <code>public</code><span class="cidr">10.0.1.0/24</span></div>
       <div class="rbox ec2" :class="{ on: $clicks >= 3, active: $clicks === 3 }">
-        <div class="rname">🖥️ EC2 <code>web-01</code></div>
+        <div class="rname">EC2 <code>web-01</code></div>
         <div class="spec">t3.micro</div>
       </div>
     </div>
   </div>
 </div>
-</div>
-
----
-
-## Terraform はどうデプロイされる？
-
-<div class="flow">
-  <div class="box" v-click>
-    <div class="icon">📄</div>
-    <div class="label">main.tf</div>
-    <div class="sub">あるべき姿を書く</div>
-  </div>
-  <div class="arrow" v-click>→</div>
-  <div class="box" v-click>
-    <div class="icon">🔍</div>
-    <div class="label">terraform plan</div>
-    <div class="sub">差分を計算</div>
-  </div>
-  <div class="arrow" v-click>→</div>
-  <div class="box" v-click>
-    <div class="icon">🚀</div>
-    <div class="label">terraform apply</div>
-    <div class="sub">API を叩く</div>
-  </div>
-  <div class="arrow" v-click>→</div>
-  <div class="box accent" v-click>
-    <div class="icon">☁️</div>
-    <div class="label">AWS</div>
-    <div class="sub">EC2 web-01 が生える</div>
-  </div>
-</div>
-
-<div class="note" v-click>
-
-`terraform.tfstate` に「今どのリソースが存在するか」を記録し、次回の差分計算に使う。
-
 </div>
 
 ---
@@ -192,26 +156,26 @@ resource "aws_instance" "web" {
 - hosts: web
   become: true
   tasks:
-    - name: nginx をインストール
-      apt:
-        name: nginx
-        state: present
-    - name: nginx を起動
-      service:
-        name: nginx
-        state: started
+      - name: nginx をインストール
+        apt:
+            name: nginx
+            state: present
+      - name: nginx を起動
+        service:
+            name: nginx
+            state: started
 ```
 
 </div>
 <div class="pair-res" :class="{ done: $clicks >= 5 }">
-  <div class="cloud-label">🏠 おうちサーバ <span class="done-badge">playbook 完了 ✅</span></div>
+  <div class="cloud-label">おうちサーバ <span class="done-badge">playbook 完了</span></div>
   <div class="hosts">
     <div v-for="h in [{ n: 'web-01', g: 'web' }, { n: 'web-02', g: 'web' }, { n: 'db-01', g: 'db' }]" :key="h.n" class="srv" :class="{ target: h.g === 'web' && $clicks >= 1, active: h.g === 'web' && $clicks === 1, dim: h.g !== 'web' && $clicks >= 1 }">
-      <div class="srv-head">🖥️ {{ h.n }} <span class="grp">{{ h.g }}</span></div>
+      <div class="srv-head">{{ h.n }} <span class="grp">{{ h.g }}</span></div>
       <template v-if="h.g === 'web'">
-        <div class="chip" :class="{ on: $clicks >= 2, active: $clicks === 2 }">🔑 root で実行</div>
-        <div class="chip" :class="{ on: $clicks >= 3, active: $clicks === 3 }">📦 nginx インストール済み</div>
-        <div class="chip run" :class="{ on: $clicks >= 4, active: $clicks === 4 }">● nginx 起動中</div>
+        <div class="chip" :class="{ on: $clicks >= 2, active: $clicks === 2 }">root で実行</div>
+        <div class="chip" :class="{ on: $clicks >= 3, active: $clicks === 3 }">nginx インストール済み</div>
+        <div class="chip run" :class="{ on: $clicks >= 4, active: $clicks === 4 }">nginx 起動中</div>
       </template>
     </div>
   </div>
@@ -222,32 +186,49 @@ resource "aws_instance" "web" {
 
 ## Ansible はどうデプロイされる？
 
-<div class="ansible">
-  <div class="node control" v-click>
-    <div class="icon">💻</div>
-    <div class="label">Control Node</div>
-    <div class="sub">手元の PC</div>
+<!-- クリック番号は明示している（図とターミナルで同じ番号の要素が同時に出る） -->
+<div class="ansible gh">
+  <div class="node github" v-click="1">
+    <div class="label">GitHub</div>
+    <div class="sub">playbook を push</div>
   </div>
-
-  <div class="link" v-click>
-    <div class="ssh">SSH</div>
+  <div class="link" v-click="2">
+    <div class="ssh">ジョブ</div>
     <div class="line"></div>
+    <div class="link-sub">Runner が<br>取りに行く</div>
   </div>
-
-  <div class="node host" v-click>
-    <div class="icon">🖥️</div>
-    <div class="label">web-01</div>
-    <div class="tasks">
-      <div class="task" v-click>apt: nginx をインストール ✅</div>
-      <div class="task" v-click>service: nginx を起動 ✅</div>
+  <div class="homenet">
+    <div class="homenet-label">おうちネットワーク <span class="homenet-sub">SSH は外に公開しない</span></div>
+    <div class="homenet-body">
+      <!-- v-click と :class を同じ要素に付けると表示制御が崩れるので、ここは $clicks だけで出し分ける -->
+      <div class="node runner fade" :class="{ off: !($clicks >= 3), busy: [4, 5, 6, 7, 8, 9].includes($clicks) }">
+        <div class="label">GitHub Runner</div>
+        <div class="sub">self-hosted</div>
+      </div>
+      <div class="link fade" :class="{ off: !($clicks >= 5), running: [6, 7, 8, 9].includes($clicks) }">
+        <div class="ssh">SSH</div>
+        <div class="line"></div>
+      </div>
+      <div class="node host fade" :class="{ off: !($clicks >= 5), ok: $clicks >= 10 }">
+        <div class="label">web-01</div>
+        <div class="tasks">
+          <div class="task" v-click="7">nginx インストール済み</div>
+          <div class="task run" v-click="9">nginx 起動中</div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="note" v-click>
-
-ターゲットサーバに Ansible 本体は不要。SSH さえつながればよい。
-
+<div class="term">
+  <div class="term-bar"><span></span><span></span><span></span> GitHub Actions のログ</div>
+  <div class="term-line" v-click="4"><span class="t-prompt">$</span> ansible-playbook -i inventory playbook.yml</div>
+  <div class="term-line" v-click="4"><span class="t-head">PLAY [web] ****************************************</span></div>
+  <div class="term-line" v-click="6"><span class="t-head">TASK [nginx をインストール] ***********************</span></div>
+  <div class="term-line" v-click="7"><span class="t-changed">changed: [web-01]</span></div>
+  <div class="term-line" v-click="8"><span class="t-head">TASK [nginx を起動] *******************************</span></div>
+  <div class="term-line" v-click="9"><span class="t-changed">changed: [web-01]</span></div>
+  <div class="term-line" v-click="10"><span class="t-head">PLAY RECAP</span> web-01 : <span class="t-ok">ok=2</span> <span class="t-changed">changed=2</span> failed=0</div>
 </div>
 
 ---
@@ -276,3 +257,115 @@ resource "aws_instance" "web" {
 ---
 
 ## 実際に見てみよう
+
+---
+clicks: 4
+---
+
+## misorairo-infra の中身
+
+<!-- 以降のスライドは frontmatter の clicks で段階数を決め、$clicks だけで出し分ける -->
+<div class="repo">
+  <div class="repo-root">📁 misorairo-infra/</div>
+  <div class="repo-row fade" :class="{ off: !($clicks >= 1), hl: $clicks === 1 }">
+    <span class="repo-path">├─ docs/adr/</span>
+    <span class="repo-count">18 本</span>
+    <span class="repo-desc">設計判断（ADR）。変更はまず ADR を PR で出す</span>
+  </div>
+  <div class="repo-row fade" :class="{ off: !($clicks >= 2), hl: $clicks === 2 }">
+    <span class="repo-path">├─ terraform/</span>
+    <span class="repo-count">9 スタック</span>
+    <span class="repo-desc">Proxmox の VM / LXC、SDN ネットワーク、Cloudflare</span>
+  </div>
+  <div class="repo-row fade" :class="{ off: !($clicks >= 3), hl: $clicks === 3 }">
+    <span class="repo-path">├─ ansible/</span>
+    <span class="repo-count">12 ロール</span>
+    <span class="repo-desc">VM の中身（Authentik、Vault、Garage、Runner など）</span>
+  </div>
+  <div class="repo-row fade" :class="{ off: !($clicks >= 4), hl: $clicks === 4 }">
+    <span class="repo-path">└─ .github/workflows/</span>
+    <span class="repo-count">5 本</span>
+    <span class="repo-desc">PR で plan / lint、main へのマージで自動 apply</span>
+  </div>
+</div>
+
+---
+clicks: 5
+---
+
+## 何を構成しているのか
+
+<div class="arch">
+  <div class="arch-cf fade" :class="{ off: !($clicks >= 4), hl: $clicks === 4 }">
+    <span>🌐 インターネット</span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-cf-box">☁️ Cloudflare <small>Tunnel / Access</small></span>
+    <span class="arch-arrow">→</span>
+    <span>🚇 cloudflared だけが入口</span>
+    <span class="tag tf">Terraform</span>
+  </div>
+  <div class="arch-net fade" :class="{ off: !($clicks >= 2), hl: $clicks === 2 }">
+    <div class="arch-label">🔀 SDN ネットワーク（VXLAN / EVPN）<span class="tag tf">Terraform</span></div>
+    <div class="svc-grid fade" :class="{ off: !($clicks >= 3), hl: $clicks === 3, ans: $clicks >= 5 }">
+      <div class="svc"><div class="svc-h">CI</div><div>🏃 Runner ×9</div></div>
+      <div class="svc"><div class="svc-h">認証・秘密</div><div>🔐 Authentik</div><div>🐘 PostgreSQL</div><div>🗝️ Vault</div></div>
+      <div class="svc"><div class="svc-h">ストレージ</div><div>🪣 Garage ×3</div><div>🖥️ Garage Web UI</div></div>
+      <div class="svc"><div class="svc-h">アプリ</div><div>🔑 Vaultwarden</div><div>🧪 EVE-NG</div></div>
+      <div class="svc"><div class="svc-h">公開</div><div>🚇 cloudflared ×2</div></div>
+    </div>
+  </div>
+  <div class="arch-pve fade" :class="{ off: !($clicks >= 1), hl: $clicks === 1 }">
+    <div class="arch-label">🧱 Proxmox クラスタ（HA）<span class="tag tf">Terraform</span></div>
+    <div class="pve-nodes">
+      <div class="pve-node">altair</div>
+      <div class="pve-node">deneb</div>
+      <div class="pve-node">vega</div>
+      <div class="pve-nas">🗄️ Synology NFS（共有ストレージ）</div>
+    </div>
+  </div>
+  <div class="arch-cap fade" :class="{ off: !($clicks >= 5) }">箱（VM / LXC・ネットワーク）は Terraform、中身は Ansible</div>
+</div>
+
+---
+clicks: 6
+---
+
+## 変更はどう反映される？
+
+<div class="cd">
+  <div class="cd-step fade" :class="{ off: !($clicks >= 1), hl: $clicks === 1 }">
+    <div class="icon">✍️</div>
+    <div class="label">PR を出す</div>
+    <div class="sub">設計は ADR に書く</div>
+  </div>
+  <div class="cd-arrow fade" :class="{ off: !($clicks >= 2) }">→</div>
+  <div class="cd-step fade" :class="{ off: !($clicks >= 2), hl: $clicks === 2 }">
+    <div class="icon">🔍</div>
+    <div class="label">plan / check</div>
+    <div class="sub">Runner が差分を PR にコメント</div>
+  </div>
+  <div class="cd-arrow fade" :class="{ off: !($clicks >= 3) }">→</div>
+  <div class="cd-step fade" :class="{ off: !($clicks >= 3), hl: $clicks === 3 }">
+    <div class="icon">✅</div>
+    <div class="label">マージ</div>
+    <div class="sub">main へ</div>
+  </div>
+  <div class="cd-arrow fade" :class="{ off: !($clicks >= 4) }">→</div>
+  <div class="cd-step fade" :class="{ off: !($clicks >= 4), hl: $clicks === 4 }">
+    <div class="icon">🚀</div>
+    <div class="label">terraform apply</div>
+    <div class="sub">network → auth → … を順に<br>state は Cloudflare R2</div>
+  </div>
+  <div class="cd-arrow fade" :class="{ off: !($clicks >= 5) }">→</div>
+  <div class="cd-step fade" :class="{ off: !($clicks >= 5), hl: $clicks === 5 }">
+    <div class="icon">⚙️</div>
+    <div class="label">Ansible</div>
+    <div class="sub">VM の中身を反映</div>
+  </div>
+</div>
+
+<div class="answer fade" :class="{ off: !($clicks >= 6) }">
+
+手元の端末に頼らず、PR のマージだけで適用まで
+
+</div>
