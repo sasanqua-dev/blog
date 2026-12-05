@@ -1,0 +1,92 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+const links = [
+	{ label: 'Portfolio', name: 'sasanqua.dev', href: 'https://sasanqua.dev' },
+	{ label: 'X (Twitter)', name: '@sasanqua_dev', href: 'https://x.com/sasanqua_dev' },
+	{ label: 'GitHub', name: '@sasanqua-dev', href: 'https://github.com/sasanqua-dev' },
+	{ label: 'Zenn', name: '@sasanqu_a', href: 'https://zenn.dev/sasanqu_a' },
+];
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead title="sasanqua / links" description="sasanqua のリンク一覧" />
+		<style>
+			.profile {
+				margin-bottom: 2em;
+			}
+			.profile h1 {
+				margin: 0 0 0.2em;
+				font-size: 1.6em;
+			}
+			.profile .role {
+				margin: 0;
+				font-size: 0.9rem;
+				color: rgb(var(--gray));
+			}
+			ul {
+				list-style-type: none;
+				margin: 0;
+				padding: 0;
+			}
+			ul li {
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			ul li:first-child {
+				border-top: 1px solid rgb(var(--gray-light));
+			}
+			ul li a {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 1.2rem;
+				padding: 1rem 0.25rem;
+				text-decoration: none;
+				color: rgb(var(--gray-dark));
+				transition: background 0.15s ease;
+			}
+			ul li a:hover {
+				background: rgba(var(--gray-light), 0.4);
+				text-decoration: none;
+			}
+			.label {
+				font-weight: 600;
+			}
+			ul li a:hover .label {
+				color: var(--accent);
+			}
+			.name {
+				font-size: 0.9rem;
+				color: rgb(var(--gray));
+				overflow-wrap: anywhere;
+				text-align: right;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="profile">
+				<h1>sasanqua</h1>
+				<p class="role">Frontend Engineer / Chiba Univ</p>
+			</section>
+			<ul>
+				{
+					links.map((link) => (
+						<li>
+							<a href={link.href} target="_blank" rel="noopener">
+								<span class="label">{link.label}</span>
+								<span class="name">{link.name}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>
