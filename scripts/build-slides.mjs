@@ -11,6 +11,9 @@ const srcDir = join(root, 'slides');
 const outDir = join(root, 'public', 'slides');
 const slidev = join(root, 'node_modules', '.bin', 'slidev');
 
+// 公開日 (pubDate, JST) 前のスライドはビルドしない
+const today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
 rmSync(outDir, { recursive: true, force: true });
 if (!existsSync(srcDir)) process.exit(0);
 
@@ -21,6 +24,12 @@ for (const entry of readdirSync(srcDir, { withFileTypes: true })) {
 	if (!existsSync(input)) continue;
 	if (!readFileSync(input, 'utf8').trim()) {
 		console.warn(`slides: skip ${slug} (slides.md is empty)`);
+		continue;
+	}
+
+	const pubDate = readFileSync(input, 'utf8').match(/^pubDate:\s*['"]?(\d{4}-\d{2}-\d{2})/m)?.[1];
+	if (pubDate && pubDate > today) {
+		console.warn(`slides: skip ${slug} (unpublished until ${pubDate})`);
 		continue;
 	}
 

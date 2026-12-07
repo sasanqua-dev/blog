@@ -1,0 +1,20 @@
+# 毎朝0時 (JST) に Cloudflare のデプロイフックを叩いて再ビルドする。
+# ビルド時に OGP 画像の生成と、公開日 (pubDate) を迎えた記事・スライドの公開判定が行われる。
+# 事前に Secret `CLOUDFLARE_DEPLOY_HOOK_URL` を登録しておくこと。
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '0 15 * * *' # 15:00 UTC = 00:00 JST
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare deploy hook
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: |
+          test -n "$DEPLOY_HOOK_URL" || { echo "CLOUDFLARE_DEPLOY_HOOK_URL is not set"; exit 1; }
+          curl --fail --silent --show-error -X POST "$DEPLOY_HOOK_URL"
