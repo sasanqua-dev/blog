@@ -29,9 +29,11 @@
 		line-height: 1.5;
 	}
 	.content {
-		box-sizing: border-box;
-		margin: 7.5rem 0;
-		padding: 0 1rem;
+		/* main と同じ幅・中央寄せ（Introduction は main の外に置かれているため） */
+		width: 680px;
+		max-width: calc(100% - 2em);
+		margin: 7.5rem auto;
+		padding: 0 1em;
 	}
 
 	.role {
