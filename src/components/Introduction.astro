@@ -1,5 +1,14 @@
 <div class="content">
-	<p>Hi, I'm sasanqua!</p>
+	<div class="introduction">
+		<div>Hi, I'm sasanqua!</div>
+		<span class="role">Product Engineer, Community Manager</span>
+		<div class="hashtag">
+			<span>#product-engineering</span>
+			<span>#auth-system</span>
+			<span>#infrastructure</span>
+		</div>
+	</div>
+
 	<div class="developer">
 		<span style="margin-right: 0.5rem;">Developer of </span>
 		<a class="app" href="https://tabibiyori.app/" target="_blank">
@@ -12,20 +21,27 @@
 			<span class="appname">nonom</span>
 		</a>
 	</div>
-	<div class="hashtag">
-		<span>#product-engineering</span>
-		<span>#auth-system</span>
-		<span>#infrastructure</span>
-	</div>
 </div>
 <style>
+	.introduction .p {
+		margin: -3rem 0 0.5rem; !important;
+		font-size: 1rem;
+		line-height: 1.5;
+	}
 	.content {
 		box-sizing: border-box;
 		margin: 7.5rem 0;
 		padding: 0 1rem;
 	}
 
+	.role {
+		color: rgb(var(--gray));
+		margin-top: -0.25rem;
+		font-size: 0.9rem;
+	}
+
 	.developer {
+		margin-top: 1rem;
 		font-size: 0.9rem;
 		display: flex;
 		align-items: center;

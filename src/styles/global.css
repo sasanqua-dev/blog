@@ -13,7 +13,12 @@ html {
 }
 
 body {
-	font-family: var(--font-atkinson), -apple-system, 'Hiragino Sans', 'Yu Gothic', sans-serif;
+	font-family:
+		var(--font-atkinson),
+		-apple-system,
+		'Hiragino Sans',
+		'Yu Gothic',
+		sans-serif;
 	margin: 0;
 	padding: 0;
 	background: #fff;
@@ -36,29 +41,57 @@ main {
 	flex: 1;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
 	margin: 1.6em 0 0.4em;
 	color: rgb(var(--black));
 	line-height: 1.3;
 	font-weight: 600;
 }
 
-h1 { font-size: 1.6em; }
-h2 { font-size: 1.3em; }
-h3 { font-size: 1.1em; }
-h4 { font-size: 1em; }
-h5 { font-size: 0.95em; }
+h1 {
+	font-size: 1.6em;
+}
+h2 {
+	font-size: 1.3em;
+}
+h3 {
+	font-size: 1.1em;
+}
+h4 {
+	font-size: 1em;
+}
+h5 {
+	font-size: 0.95em;
+}
 
-strong, b { font-weight: 600; }
+strong,
+b {
+	font-weight: 600;
+}
 
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a {
+	color: var(--accent);
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
 
-p { margin: 0 0 1em; }
-
-textarea { width: 100%; font-size: 15px; }
-input { font-size: 15px; }
-table { width: 100%; }
+textarea {
+	width: 100%;
+	font-size: 15px;
+}
+input {
+	font-size: 15px;
+}
+table {
+	width: 100%;
+}
 
 img {
 	max-width: 100%;
@@ -101,8 +134,12 @@ hr {
 }
 
 @media (max-width: 720px) {
-	body { font-size: 15px; }
-	main { padding: 1.5em 1em 3em; }
+	body {
+		font-size: 15px;
+	}
+	main {
+		padding: 1.5em 1em 3em;
+	}
 }
 
 .sr-only {
