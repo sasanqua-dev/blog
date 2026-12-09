@@ -46,9 +46,11 @@ async function main() {
   const { renderOgpImage } = await import('../src/lib/ogp.ts');
 
   const collections = ['tech', 'blog'];
+  const today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const posts = (await Promise.all(collections.map(collectPosts))).flat();
 
   for (const post of posts) {
+    if (post.pubDate && post.pubDate.slice(0, 10) > today) continue; // 公開日前はOGP画像も生成しない
     const outDir = join(root, 'public/og', post.collection);
     mkdirSync(outDir, { recursive: true });
     const outPath = join(outDir, `${post.id}.png`);
