@@ -1,0 +1,68 @@
+<div class="content">
+	<p>Hi, I'm sasanqua!</p>
+	<div class="developer">
+		<span style="margin-right: 0.5rem;">Developer of </span>
+		<a class="app" href="https://tabibiyori.app/" target="_blank">
+			<img class="logo" src="https://logo.shiron-system.net/tabibiyori/icon.png" alt="旅びより" />
+			<span class="appname">旅びより</span>
+		</a>
+		<span style="margin: 0 0.5rem;">and</span>
+		<a class="app" href="https://nonom.app/" target="_blank">
+			<img class="logo" src="https://logo.shiron-system.net/nonom/icon.png" alt="nonom" />
+			<span class="appname">nonom</span>
+		</a>
+	</div>
+	<div class="hashtag">
+		<span>#product-engineering</span>
+		<span>#auth-system</span>
+		<span>#infrastructure</span>
+	</div>
+</div>
+<style>
+	.content {
+		box-sizing: border-box;
+		margin: 7.5rem 0;
+		padding: 0 1rem;
+	}
+
+	.developer {
+		font-size: 0.9rem;
+		display: flex;
+		align-items: center;
+	}
+
+	.app {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		justify-items: center;
+		gap: 0.5rem;
+		text-decoration: none;
+		cursor: pointer;
+		border-bottom: 1px solid transparent;
+		margin: 0 0.5rem;
+	}
+	.app:hover {
+		border-bottom: 1px solid var(--accent);
+	}
+	.logo {
+		width: 1.2rem;
+		height: 1.2rem;
+		vertical-align: middle;
+	}
+	.appname {
+		font-weight: 600;
+	}
+
+	.hashtag {
+		margin-top: 1rem;
+		font-size: 0.8rem;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.hashtag span {
+		color: rgb(var(--gray));
+	}
+</style>

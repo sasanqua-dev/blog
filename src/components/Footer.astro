@@ -5,8 +5,18 @@ const today = new Date();
 <footer>
 	<span>&copy; {today.getFullYear()} sasanqua</span>
 	<div class="links">
-		<a href="https://x.com/sasanqua_dev" target="_blank">X</a>
-		<a href="https://github.com/sasanqua-dev" target="_blank">GitHub</a>
+		<a href="https://x.com/sasanqua_dev" target="_blank">
+			X
+		</a>
+		<a href="https://github.com/sasanqua-dev" target="_blank">
+			GitHub
+		</a>
+		<span class="divider" aria-hidden="true">
+			|
+		</span>
+		<a href="mailto:hello@sasanqua.dev" target="_blank">
+			Contact Me
+		</a>
 	</div>
 </footer>
 <style>
@@ -30,5 +40,6 @@ const today = new Date();
 	}
 	a:hover {
 		color: rgb(var(--gray-dark));
+		cursor: pointer;
 	}
 </style>

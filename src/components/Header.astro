@@ -1,9 +1,16 @@
 ---
 import { SITE_TITLE } from '../consts';
+import XIcon from './XIcon.astro';
 ---
 
 <header>
 	<a href="/">{SITE_TITLE}</a>
+	<span class="divider" aria-hidden="true">
+		|
+	</span>
+	<a href="https://x.com/sasanqua_dev" target="_blank" class="portfolio" aria-label="X (@sasanqua_dev)" rel="noopener">
+		<XIcon />
+	</a>
 </header>
 <style>
 	header {
@@ -29,5 +36,8 @@ import { SITE_TITLE } from '../consts';
 	a.portfolio {
 		font-weight: 400;
 		color: rgb(var(--gray));
+		display: inline-flex;
+		align-items: center;
+		cursor: pointer;
 	}
 </style>

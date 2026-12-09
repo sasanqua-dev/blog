@@ -4,6 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import Introduction from '../components/Introduction.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 const tech = (await getCollection('tech')).map((p) => ({ ...p, category: 'tech' }));
@@ -62,7 +63,7 @@ const posts = [...tech, ...blog, ...slides].sort((a, b) => b.data.pubDate.valueO
 			.title {
 				margin: 0;
 				color: rgb(var(--gray-dark));
-				font-size: 1rem;
+				font-size: 0.85rem;
 				font-weight: 600;
 				line-height: 1.4;
 				flex: 1;
@@ -81,26 +82,27 @@ const posts = [...tech, ...blog, ...slides].sort((a, b) => b.data.pubDate.valueO
 	</head>
 	<body>
 		<Header />
+		<Introduction />
 		<main>
 			<nav class="tabs">
-				<a href="/" class="active">All</a>
+				<a href="/" class="active">
+					All
+				</a>
 				<a href="/tech">Tech</a>
 				<a href="/blog">Blog</a>
 				<a href="/slides">Slides</a>
 			</nav>
 			<ul>
-				{
-					posts.map((post) => (
-						<li>
-							<a href={post.category === 'slides' ? `/slides/${post.id}/` : `/article/${post.category}/${post.id}/`}>
-								<p class="date">
-									<FormattedDate date={post.data.pubDate} />
-								</p>
-								<h4 class="title">{post.data.title}</h4>
-							</a>
-						</li>
-					))
-				}
+				{posts.map((post) => (
+					<li>
+						<a href={post.category === 'slides' ? `/slides/${post.id}/` : `/article/${post.category}/${post.id}/`}>
+							<p class="date">
+								<FormattedDate date={post.data.pubDate} />
+							</p>
+							<h4 class="title">{post.data.title}</h4>
+						</a>
+					</li>
+				))}
 			</ul>
 		</main>
 		<Footer />
