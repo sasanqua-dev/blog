@@ -1,4 +1,5 @@
 ---
+id: "1kv31mcvot"
 title: 'VPSにこそ必要なIaC'
 description: 'これまでGithub ActionsでSSH接続してデプロイしていたサーバーにIaCを導入してみました'
 pubDate: '2026-12-23'

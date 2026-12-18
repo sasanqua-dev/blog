@@ -3,15 +3,40 @@
 import cloudflare from '@astrojs/cloudflare';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, fontProviders } from 'astro/config';
+
+// 旧URL（ファイル名ベース）から新URL（frontmatter の id ベース）へのリダイレクト
+const legacyRedirects = Object.fromEntries(
+	['tech', 'blog'].flatMap((category) => {
+		const dir = resolve(dirname(fileURLToPath(import.meta.url)), 'src/content', category);
+		return readdirSync(dir)
+			.filter((f) => /\.mdx?$/.test(f))
+			.map((f) => {
+				const id = readFileSync(resolve(dir, f), 'utf8').match(/^id:\s*["']?([a-z0-9]+)["']?\s*$/m)?.[1];
+				const oldSlug = f.replace(/\.mdx?$/, '').toLowerCase();
+				return id ? [`/article/${category}/${oldSlug}`, `/article/${category}/${id}`] : null;
+			})
+			.filter(Boolean);
+	}),
+);
+// スライド: slides/<ディレクトリ名>/slides.md の旧URL
+const slidesDir = resolve(dirname(fileURLToPath(import.meta.url)), 'slides');
+for (const e of readdirSync(slidesDir, { withFileTypes: true })) {
+	if (!e.isDirectory() || e.name === 'themes') continue;
+	try {
+		const id = readFileSync(resolve(slidesDir, e.name, 'slides.md'), 'utf8').match(/^id:\s*["']?([a-z0-9]+)["']?\s*$/m)?.[1];
+		if (id) legacyRedirects[`/slides/${e.name.toLowerCase()}`] = `/slides/${id}`;
+	} catch {}
+}
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://sasanqua.dev',
 	output: 'static',
+	redirects: legacyRedirects,
 	adapter: cloudflare(),
 	integrations: [mdx(), sitemap()],
 	vite: {

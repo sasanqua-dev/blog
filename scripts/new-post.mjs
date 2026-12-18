@@ -3,6 +3,7 @@ import { execSync } from 'child_process';
 import { writeFileSync, existsSync } from 'fs';
 import { createInterface } from 'readline';
 import { join, dirname } from 'path';
+import { randomBytes } from 'crypto';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -18,6 +19,12 @@ function toSlug(str) {
     .replace(/[^\w\-]/g, '')
     .replace(/\-+/g, '-')
     .replace(/^\-|\-$/g, '');
+}
+
+// URL になるランダムID。作成後は変更しない（変えると URL が変わる）
+function randomId(length = 10) {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  return Array.from(randomBytes(length), (b) => chars[b % chars.length]).join('');
 }
 
 async function main() {
@@ -51,6 +58,7 @@ async function main() {
   }
 
   const frontmatter = `---
+id: "${randomId()}"
 title: "${title.replace(/"/g, '\\"')}"
 description: "${description.replace(/"/g, '\\"')}"
 pubDate: "${today}"

@@ -1,4 +1,5 @@
 ---
+id: "nazjdplsac"
 title: "使いたくなるUIを使える「shadcn/ui」の話"
 description: ""
 pubDate: "2023-08-14"

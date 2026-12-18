@@ -1,4 +1,5 @@
 ---
+id: "m3rpurg383"
 title: "DevSecOpsThon at kitaQに参加しました！"
 description: ""
 pubDate: "2024-05-01"

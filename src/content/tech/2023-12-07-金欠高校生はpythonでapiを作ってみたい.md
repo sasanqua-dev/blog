@@ -1,4 +1,5 @@
 ---
+id: "qebyg4ti2y"
 title: "金欠高校生はPythonでAPIを作ってみたい！"
 description: ""
 pubDate: "2023-12-07"

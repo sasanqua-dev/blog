@@ -1,4 +1,5 @@
 ---
+id: "2lhc05nm2h"
 title: "VueでFirebaseを始めよう！"
 description: ""
 pubDate: "2023-10-02"

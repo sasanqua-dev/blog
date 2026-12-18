@@ -1,4 +1,5 @@
 ---
+id: "s948al1vkm"
 title: 'STECH Connect Kyusyuに行ってきた'
 description: ''
 pubDate: '2027-12-16'

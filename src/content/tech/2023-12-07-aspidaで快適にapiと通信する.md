@@ -1,4 +1,5 @@
 ---
+id: "g61vm2ppy6"
 title: "aspidaで快適にAPIと通信する"
 description: ""
 pubDate: "2023-12-07"

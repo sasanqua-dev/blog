@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// slides/<slug>/slides.md を Slidev でビルドし public/slides/<slug>/ に出力する。
+// slides/<slug>/slides.md を Slidev でビルドし public/slides/<id>/ に出力（id は slides.md の frontmatter）する。
 // slides/<slug>/public/ 内の画像などは Slidev がそのまま同梱する。
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -27,14 +27,16 @@ for (const entry of readdirSync(srcDir, { withFileTypes: true })) {
 		continue;
 	}
 
+	const id = readFileSync(input, 'utf8').match(/^id:\s*['"]?([a-z0-9]+)['"]?\s*$/m)?.[1];
+	if (!id) throw new Error(`slides: id is missing in frontmatter of ${slug}/slides.md`);
 	const pubDate = readFileSync(input, 'utf8').match(/^pubDate:\s*['"]?(\d{4}-\d{2}-\d{2})/m)?.[1];
 	if (pubDate && pubDate > today) {
 		console.warn(`slides: skip ${slug} (unpublished until ${pubDate})`);
 		continue;
 	}
 
-	const out = join(outDir, slug);
+	const out = join(outDir, id);
 	mkdirSync(out, { recursive: true });
-	execFileSync(slidev, ['build', input, '--base', `/slides/${slug}/`, '--out', out], { stdio: 'inherit', cwd: root });
-	console.log(`slides: ${slug}`);
+	execFileSync(slidev, ['build', input, '--base', `/slides/${id}/`, '--out', out], { stdio: 'inherit', cwd: root });
+	console.log(`slides: ${slug} -> ${id}`);
 }

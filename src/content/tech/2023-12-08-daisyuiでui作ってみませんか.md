@@ -1,4 +1,5 @@
 ---
+id: "lkb0c1noq0"
 title: "daisyUIでUI作ってみませんか？"
 description: ""
 pubDate: "2023-12-08"

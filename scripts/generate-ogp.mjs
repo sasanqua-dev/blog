@@ -7,7 +7,7 @@
 
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
-import { join, dirname, basename } from 'node:path';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -35,9 +35,10 @@ async function collectPosts(collection) {
   return files
     .filter((f) => f.endsWith('.md') || f.endsWith('.mdx'))
     .map((f) => {
-      const id = basename(f, f.endsWith('.mdx') ? '.mdx' : '.md');
       const fm = parseFrontMatter(readFileSync(join(dir, f), 'utf8'));
-      return { id, collection, title: fm.title ?? id, description: fm.description, pubDate: fm.pubDate };
+      const id = fm.id;
+      if (!id) throw new Error(`id is missing in frontmatter: ${collection}/${f}`);
+      return { id, collection, title: fm.title ?? f, description: fm.description, pubDate: fm.pubDate };
     });
 }
 
