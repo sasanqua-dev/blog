@@ -1,8 +1,8 @@
 ---
-id: "1kv31mcvot"
+id: '1kv31mcvot'
 title: 'VPSにこそ必要なIaC'
-description: 'これまでGithub ActionsでSSH接続してデプロイしていたサーバーにIaCを導入してみました'
-pubDate: '2026-12-23'
+description: ''
+pubDate: '2026-12-21'
 ---
 
 この記事は[ConoHa Advent Calendar 2026](https://qiita.com/advent-calendar/2026/conoha) 23日目の記事です！
