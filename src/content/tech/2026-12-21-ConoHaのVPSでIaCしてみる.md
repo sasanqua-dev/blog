@@ -5,7 +5,7 @@ description: ''
 pubDate: '2026-12-21'
 ---
 
-この記事は[ConoHa Advent Calendar 2026](https://qiita.com/advent-calendar/2026/conoha) 23日目の記事です！
+この記事は[ConoHa Advent Calendar 2026](https://qiita.com/advent-calendar/2026/conoha) 21日目の記事です！
 今年もクリスマスの時期がやってきましたね。クリスマスといえばアドベントカレンダー、アドベントカレンダーといえばConoHaの生活もなんともう３年目になりました。
 
 ref:
