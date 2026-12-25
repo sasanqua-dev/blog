@@ -2,8 +2,8 @@
 id: "8a0c95c464a3"
 title: 'MIXIインターン参加レポート！'
 description: ''
-pubDate: '2027-12-28'
-updatedDate: '2027-12-28'
+pubDate: '2026-12-28'
+updatedDate: '2026-12-28'
 ---
 
 2026年11月から12月までの２ヶ月間、MIXIのLX事業本部の企画推進部でFC東京アプリのバックエンドに携わらせていただきました！  
